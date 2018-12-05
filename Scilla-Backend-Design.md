@@ -82,3 +82,9 @@ The definition for `_scilla_builtin_set_map` (and other SRTL functions) is writt
 If foo.scilla was previously seen by JITD, then the compiled code is available in it's cache. JITD will avoid recompiling it and will directly execute the function (transition). The key into the cache can be the Scilla source itself (or it's hash), or preferably, by an account address provided by BC.
 
 ### Details to figure out
+#### State interaction
+To converge on a protocol for BC <-> SRTL interaction for fetching and updating state variables, the following
+has to be decided:
+ - How are state variables stored. Ability to fetch or update a variable must be independent of other variables. In addition, BC must be aware of `Map` variables and must be able to fetch and update specific keys.
+ - Can ADTs be serialized (and hence stored) in a manner that parts of it can be fetched or updated? This is a harder problem.
+ - How should nested `Map`s be serialized and stored.
