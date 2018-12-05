@@ -1,7 +1,7 @@
 ### Components and Interaction
 
 ```
-                                     +----------------------+
+                                    +----------------------+
                                     |   Blockchain Smart   |
                                     |   Contract Module    |
                                     |    in C++ (BC)       |
