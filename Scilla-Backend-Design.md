@@ -79,4 +79,6 @@ This LLVM-IR will be JIT compiled (into machine code) by JITD and appropriate fu
 
 The definition for `_scilla_builtin_set_map` (and other SRTL functions) is written in C++ (for interaction with BC), compiled and linked to JITD. `_scilla_builtin_set_map` will call BC to update the state variable (`nmap`), control returns back to the dynamically executed code, the function completes and we're done.
 
+If foo.scilla was previously seen by JITD, then the compiled code is available in it's cache. JITD will avoid recompiling it and will directly execute the function (transition). The key into the cache can be the Scilla source itself (or it's hash), or preferably, by an account address provided by BC.
+
 ### Details to figure out
