@@ -91,4 +91,4 @@ has to be decided:
  - How should nested `Map`s be serialized and stored.
 
 #### Design of SRTL
-The high level design of SRTL is straightforward. The details are very much dependent on how different Scilla data types are to be represented in the imperative LLVM-IR. This is closely related to the serialization discussed above.
+The high level design of SRTL is straightforward. The details (function signatures) are very much dependent on how different Scilla data types are to be represented in the imperative LLVM-IR. This is closely related to the serialization discussed above.
