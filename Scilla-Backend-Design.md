@@ -17,7 +17,7 @@
 +--------------------------------------+---------------------------------+
 |                                                                        |
 |                           +-------------+      +----------------+      |
-|       +-----------------+ |JIT Driver   | +--> | Scilla Run-time|      |
+|       +-----------------> |JIT Driver   | +--> | Scilla Run-time|      |
 |       |                   |in C++ (JITD)|      | Library in C++ |      |
 |       |                   +-+-------+---+      |  (SRTL)        |      |
 |       |                     |       ^          +----------------+      |
@@ -41,5 +41,6 @@
 |                                                                        |
 +------------------------------------------------------------------------+
 
-
 ```
+
+The scilla backend is a virtual machine, which, given a Scilla program (shown as foo.scilla) will JIT compile and execute it. During the course of execution, it will interact with the blockchain code for fetching and updating state variables. All interactions for the blockchain code with SVM will be as shared library calls.
