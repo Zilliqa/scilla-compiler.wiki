@@ -12,8 +12,8 @@
                             foo.scilla |             |    |
                                        |        fetch|    |
                                        |             |    |update
-                                       |             v    |
-                                       v
+                                       v             v    |
+                                       
 +--------------------------------------+---------------------------------+
 |                                                                        |
 |                           +-------------+      +----------------+      |
@@ -43,4 +43,4 @@
 
 ```
 
-The scilla backend is a virtual machine, which, given a Scilla program (shown as foo.scilla) will JIT compile and execute it. During the course of execution, it will interact with the blockchain code for fetching and updating state variables. All interactions for the blockchain code with SVM will be as shared library calls.
+The scilla backend is a virtual machine (SVM), which, given a Scilla program (shown as foo.scilla) will JIT compile and execute it. During the course of execution, it will interact with the Blockchain Smart Contract Module (BC) for fetching and updating state variables. All interactions between BC and SVM will be as shared library calls.
