@@ -65,7 +65,7 @@ transition set(k : Int32, v : String)
 end
 ```
 
-When compiled with SC, this will result in the following LLVM-IR (shown here as simple C code for simplicity).
+When compiled with SC, this will result in the following LLVM-IR (shown here as C code for simplicity).
 ```C
 void set(int32_t k, const char *v)
 {
