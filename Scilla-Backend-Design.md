@@ -47,7 +47,7 @@ The scilla backend is a virtual machine (SVM), which, given a Scilla program (sh
 
 The Scilla compiler (SC) written in OCaml (and likely will be a separately built executable) will be invoked by the JIT driver (JITD) when it needs to compile a Scilla file. The output of SC will be LLVM-IR. This LLVM-IR can include calls to functions in the Scilla runtime library (SRTL written in C++). For example, a Scilla operation such as `builtin put` (insert map key-value) can result in the generation of a call in the LLVM-IR. The SRTL function will be responsible for actual update/fetching of state, by communicating with BC.
 
-JITD also is responsible for caching compiled Scilla files (LLVM-IR) and the consequent machine code. It will transparently fetch and update the cache. This operation must be transparent to BC and it is the responsibility of BC to provide a "cache directory" which can be operated by JITD independently.
+JITD is also responsible for caching compiled Scilla files (LLVM-IR) and the consequent machine code. It will transparently fetch and update the cache. This operation must be transparent to BC and it is the responsibility of BC to provide a "cache directory" which can be operated by JITD independently.
 
 ### The story of a simple contract
 Consider a simple contract foo.scilla which has a single transition to update it's only `Map` field.
