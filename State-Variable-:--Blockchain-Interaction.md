@@ -62,6 +62,6 @@ typedef std::function<bool(std::string name, const std::vector<BVec> &indices, c
 void registerGetValue(GetValueType f);
 void registerSetValue(SetValueType f);
 void registerGetMapValue(GetMapValueType f);
-void registerSetmapValue(SetMapValueType f);
+void registerSetMapValue(SetMapValueType f);
 
 ```
