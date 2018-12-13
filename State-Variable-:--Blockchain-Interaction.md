@@ -15,7 +15,7 @@ Map typed values require extra discussion because of the requirement of serializ
 
 For each state variable, to enable BC to make optimal decisions on the storage format (for example, using Patricia Trees for nested Maps), SRTL provides type information with the following API.
 
-```
+```cpp
 struct SRTL_TypeInfo {
   std::string vname; // variable name
   enum type {
