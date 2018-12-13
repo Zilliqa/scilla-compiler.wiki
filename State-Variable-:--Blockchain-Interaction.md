@@ -1,5 +1,7 @@
 This page describes the protocol, between the [Scilla Run-time Library](https://github.com/Zilliqa/scilla-backend/wiki/Scilla-Backend-Design#components-and-interaction) and the C++ Blockchain code (BC), for fetching and updating individual state variables of a contract.
 
+SRTL (and all of Scilla Virtual Machine) is designed to be independent of BC, and hence can be built as a shared library whose functions can be called from BC. To facilitate queries in the other direction, i.e., from SRTL to BC, we adopt the convention that BC registers certain mandatory functions with SRTL so that SRTL can call back through them. More on this later.
+
 ### State variable types
 
  - `bvec`. The fundamental type representing a sequence of even numbered bytes.
@@ -29,3 +31,14 @@ void getStateVariableTypes(std::vector<SRTL_TypeInfo> &tInfo);
 ```
 
 ### APIs for state variable fetch and update
+
+BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as call backs, enabling BC to call them whenever it wants to.
+
+```cpp
+typedef std::vector<unsigned char> BVec;
+bool getStateVariable(std::string name, BVec &value);
+bool setStateVariable(std::string name, const BVec &value);
+bool getMapValue(std::string name, const std::vector<BVec> &indices, BVec &value);
+bool setMapValue(std::string name, const std::vector<BVec> &indices, const BVec &value);
+```
+
