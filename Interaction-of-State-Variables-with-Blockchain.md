@@ -5,7 +5,7 @@ SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/s
 ### State variable types
 
  - `bvec`. The fundamental type representing a sequence of even numbered bytes.
- - Map[k<sub>1</sub>][k<sub>2</sub>][...] -> `bvec`. A possibly nested map, each of whose keys is a `bvec` value and the final value is also `bvec`.
+ - Map[k<sub>1</sub>][k<sub>2</sub>][...] -> `bvec`. A possibly nested map, each of whose keys k<sub>i>/sub> is a `bvec` value and the final value is also `bvec`.
 
 ### Encoding of variables
 
