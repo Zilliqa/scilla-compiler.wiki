@@ -50,10 +50,14 @@ While the basic operations of these functions are straight-forward, it is to be 
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
 
 ```cpp
-typedef std::function<bool(std::string name, BVec &value)> GetValueType;
-typedef std::function<bool(std::string name, const BVec &value)> SetValueType;
-typedef <bool(std::string name, const std::vector<BVec> &indices, BVec &value)> GetMapValueType;
-typedef <bool(std::string name, const std::vector<BVec> &indices, const BVec &value)> SetMapValueType;
+typedef std::function<bool(std::string name, BVec &value)>
+        GetValueType;
+typedef std::function<bool(std::string name, const BVec &value)>
+        SetValueType;
+typedef std::function<bool(std::string name, const std::vector<BVec> &indices, BVec &value)> 
+        GetMapValueType;
+typedef std::function<bool(std::string name, const std::vector<BVec> &indices, const BVec &value)> 
+        SetMapValueType;
 
 void registerGetValue(GetValueType f);
 void registerSetValue(SetValueType f);
