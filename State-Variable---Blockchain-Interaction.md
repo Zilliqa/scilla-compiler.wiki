@@ -1,4 +1,3 @@
-## State Variable Interaction with Blockchain
 This page describes the protocol, between the [Scilla Run-time Library](https://github.com/Zilliqa/scilla-backend/wiki/Scilla-Backend-Design#components-and-interaction) and the C++ Blockchain code, for fetching and updating individual state variables of a contract.
 
 ### Supported Scilla Types
