@@ -7,6 +7,6 @@ This page describes the protocol, between the [Scilla Run-time Library](https://
 
 ### Encoding variables
 
-`bvec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize Scilla's primitive types and ADTs into `bvec` values.
+`bvec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `bvec` values.
 
-Map types require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them.
+Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them.
