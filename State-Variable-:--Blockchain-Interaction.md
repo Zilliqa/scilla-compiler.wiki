@@ -1,6 +1,6 @@
 This page describes the protocol, between the [Scilla Run-time Library](https://github.com/Zilliqa/scilla-backend/wiki/Scilla-Backend-Design#components-and-interaction) and the C++ Blockchain code (BC), for fetching and updating individual state variables of a contract.
 
-SRTL (and all of Scilla Virtual Machine) is designed to be independent of BC, and hence can be built as a shared library whose functions can be called from BC. To facilitate queries in the other direction, i.e., from SRTL to BC, we adopt the convention that BC registers certain mandatory functions with SRTL so that SRTL can call back through them. More on this later.
+SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/scilla-backend/wiki/Scilla-Backend-Design#components-and-interaction) is designed to be independent of BC, and hence can be built as a shared library whose functions can be called from BC. To facilitate queries in the other direction, i.e., from SRTL to BC, we adopt the convention that BC registers certain mandatory functions with SRTL so that SRTL can callback through them. More on this later.
 
 ### State variable types
 
@@ -32,7 +32,7 @@ void getStateVariableTypes(std::vector<SRTL_TypeInfo> &tInfo);
 
 ### APIs for state variable fetch and update
 
-BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as call backs, enabling BC to call them whenever it wants to.
+BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as callbacks, enabling BC to call them whenever it wants to.
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
@@ -45,3 +45,19 @@ bool setMapValue(std::string name, const std::vector<BVec> &indices, const BVec 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (in RPL encoding) when
  - get/setValue on a Map variable
  - get/setMapValue on a Map variable with number of indices specified strictly lesser than the maximum.
+
+### Registration of callbacks
+To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
+
+```cpp
+typedef std::function<bool(std::string name, BVec &value)> GetValueType;
+typedef std::function<bool(std::string name, const BVec &value)> SetValueType;
+typedef <bool(std::string name, const std::vector<BVec> &indices, BVec &value)> GetMapValueType;
+typedef <bool(std::string name, const std::vector<BVec> &indices, const BVec &value)> SetMapValueType;
+
+void registerGetValue(GetValueType f);
+void registerSetValue(SetValueType f);
+void registerGetMapValue(GetMapValueType f);
+void registerSetmapValue(SetMapValueType f);
+
+```
