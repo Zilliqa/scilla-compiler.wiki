@@ -42,7 +42,7 @@ bool getMapValue(std::string name, const std::vector<BVec> &indices, BVec &value
 bool setMapValue(std::string name, const std::vector<BVec> &indices, const BVec &value);
 ```
 
-While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (in RPL encoding) when
+While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (in RLP encoding) when
  - get/setValue on a Map variable
  - get/setMapValue on a Map variable with number of indices specified strictly lesser than the maximum.
 
