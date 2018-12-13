@@ -90,5 +90,7 @@ has to be decided:
  - Can ADTs be serialized (and hence stored) in a manner that parts of it can be fetched or updated? This is a harder problem.
  - How should nested `Map`s be serialized and stored.
 
+Update: This is now described [here](https://github.com/Zilliqa/scilla-backend/wiki/Interaction-of-State-Variables-with-Blockchain)
+
 #### Design of SRTL
 The high level design of SRTL is straightforward. The details (function signatures) are very much dependent on how different Scilla data types are to be represented in the imperative LLVM-IR. This is closely related to the serialization discussed above.
