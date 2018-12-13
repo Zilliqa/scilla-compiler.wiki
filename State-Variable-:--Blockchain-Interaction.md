@@ -36,9 +36,12 @@ BC will provide the following APIs for fetching and updating state variables tha
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
-bool getStateVariable(std::string name, BVec &value);
-bool setStateVariable(std::string name, const BVec &value);
+bool getValue(std::string name, BVec &value);
+bool setValue(std::string name, const BVec &value);
 bool getMapValue(std::string name, const std::vector<BVec> &indices, BVec &value);
 bool setMapValue(std::string name, const std::vector<BVec> &indices, const BVec &value);
 ```
 
+While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (in RPL encoding) when
+ - get/setValue on a Map variable
+ - get/setMapValue on a Map variable with number of indices specified strictly lesser than the maximum.
