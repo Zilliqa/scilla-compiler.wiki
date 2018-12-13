@@ -32,7 +32,7 @@ void getStateVariableTypes(std::vector<SRTL_TypeInfo> &tInfo);
 
 ### APIs for state variable fetch and update
 
-BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as callbacks, enabling BC to call them whenever it wants to.
+BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as callbacks, enabling SRTL to call them.
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
