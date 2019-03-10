@@ -70,7 +70,7 @@ When compiled with SC, this will result in the following LLVM-IR (shown here as 
 void set(int32_t k, const char *v)
 {
   int32_t k1 = k + 1;
-  _scilla_builtin_set_map("nmap", k, v);
+  _scilla_builtin_set_map("nmap", k1, v);
 }
 ```
 Note that the compiled code has only functions (for transitions), no state variables.
