@@ -4,12 +4,12 @@ SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/s
 
 ### State variable types
 
- - `bvec`. The fundamental type representing a sequence of even numbered bytes.
- - Map[k<sub>1</sub>][k<sub>2</sub>][...] -> `bvec`. A possibly nested map, each of whose keys k<sub>i</sub> is a `bvec` value and the final value is also `bvec`.
+ - `BVec`. The fundamental type representing a sequence of even numbered bytes.
+ - Map[k<sub>1</sub>][k<sub>2</sub>][...] -> `BVec`. A possibly nested map, each of whose keys k<sub>i</sub> is a `BVec` value and the final value is also `BVec`.
 
 ### Encoding of variables
 
-`bvec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `bvec` values.
+`BVec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `BVec` values.
 
 Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [RLP](https://github.com/ethereum/wiki/wiki/RLP). While exchange of Map values b/w SRTL and BC is in RLP, BC is free to store Maps using [Patricia Trees](https://github.com/ethereum/wiki/wiki/Patricia-Tree) for efficient access. When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
 
