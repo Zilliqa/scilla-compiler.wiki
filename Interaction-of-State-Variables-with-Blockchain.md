@@ -140,7 +140,7 @@ void updateStateValue(const BVec &query, const BVec &value)
         db->Put(index, entry.val.bval);
       }
     }
-  }
+  };
   mapHandler(keyReady, v);
 }
 
