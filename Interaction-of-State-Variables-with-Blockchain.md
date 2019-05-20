@@ -76,6 +76,11 @@ bool fetchStateValue(ScillaQuery &query, ScillaVal &value)
   
 }
 
+bool updateStateValue(ScillaQuery &query, const ScillaVal &value)
+{
+  
+}
+
 ```
 
 ### APIs for state variable fetch and update
@@ -91,7 +96,7 @@ bool updateStateValue(const std::vector<BVec> &query, const BVec &value);
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
 
-Note: The inter-process-communication b/w the Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
+Note: The inter-process-communication b/w Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
 ### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
