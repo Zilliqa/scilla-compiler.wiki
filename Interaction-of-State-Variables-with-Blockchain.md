@@ -93,7 +93,12 @@ bool updateStateValue(const BVec &query, const BVec &value)
   } else if (q.indices == q.mapDepth) {
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
-    db->Put(v.bval);
+    BVec index(keyBase);
+    // Append indices to the base key.
+    for (unsigned idx = 0; idx < q.mapDepth; idx++) {
+      index.insert(index.end(), indices[idx].begin(), indices[idx].end());
+    }
+    db->Put(index, v.bval);
     return true;
   }
 
@@ -115,6 +120,8 @@ bool updateStateValue(const BVec &query, const BVec &value)
     }
   }
   mapHandler(keyBase, v);
+
+  return true;
 }
 
 ```
