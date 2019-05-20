@@ -68,7 +68,7 @@ message ScillaQuery {
 
 #### Level-DB Actions
 
-We now detail (via C++ like pseudo-code) out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`.
+We now detail (via C++ like pseudo-code) out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`. No error handling is shown here. Error handling need not be a part of the protocol since errors are left to BC to handle in however it seems fit (including aborting the contract execution).
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
@@ -76,7 +76,25 @@ typedef std::vector<unsigned char> BVec;
 // Return false if not found.
 bool fetchStateValue(const BVec &query, BVec &value)
 {
-  
+  ScillaQuery &q = ProtoBuf.deserialize(query);
+  ScillaValue v;
+
+  // Form the base of the key into leveldb.
+  BVec keyBase = contr_addr + "." + q.name;
+
+  assert (q.indices <= q.mapDepth);
+  if (q.indices == q.mapDepth) {
+    // result will not be a map and can be just fetched into the store.
+    v.ValType = bytes;
+    BVec index(keyBase);
+    // Append indices to the base key.
+    for (unsigned idx = 0; idx < indices.size(); idx++) {
+      index.insert(index.end(), indices[idx].begin(), indices[idx].end());
+    }
+    // Result will be written to v.bval, assuming ProtoBuf's bytes is compatible
+    //  with leveldb bytes. If not, do conversion b/w the two.
+    db->Get(index, v.bval).ok();
+  }
 }
 
 // Update state variable in level-db to value provided by Scilla
@@ -94,7 +112,7 @@ void updateStateValue(const BVec &query, const BVec &value)
     assert(v.ValType == bytes);
     BVec index(keyBase);
     // Append indices to the base key.
-    for (unsigned idx = 0; idx < q.mapDepth; idx++) {
+    for (unsigned idx = 0; idx < indices.size(); idx++) {
       index.insert(index.end(), indices[idx].begin(), indices[idx].end());
     }
     db->Put(index, v.bval);
