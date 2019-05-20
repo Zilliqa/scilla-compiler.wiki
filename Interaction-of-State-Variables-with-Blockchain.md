@@ -72,14 +72,15 @@ We now detail (via C++ like pseudo-code) out how Scilla states are laid out in t
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
-// Fetch state variable from level-db and provide to Scilla
+// Fetch state variable from level-db and provide to Scilla.
+// Return false if not found.
 bool fetchStateValue(const BVec &query, BVec &value)
 {
   
 }
 
 // Update state variable in level-db to value provided by Scilla
-bool updateStateValue(const BVec &query, const BVec &value)
+void updateStateValue(const BVec &query, const BVec &value)
 {
   ScillaQuery &q = ProtoBuf.deserialize(query);
   ScillaVal &v = ProtoBuf.deserialize(value);
@@ -87,10 +88,8 @@ bool updateStateValue(const BVec &query, const BVec &value)
   // Form the base of the key into leveldb.
   BVec keyBase = contr_addr + "." + q.name;
 
-  if (q.indices > q.mapDepth) {
-    // This is an error.
-    return false
-  } else if (q.indices == q.mapDepth) {
+  assert (q.indices <= q.mapDepth);
+  if (q.indices == q.mapDepth) {
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
     BVec index(keyBase);
@@ -99,11 +98,11 @@ bool updateStateValue(const BVec &query, const BVec &value)
       index.insert(index.end(), indices[idx].begin(), indices[idx].end());
     }
     db->Put(index, v.bval);
-    return true;
   }
 
   // v is a map variable and indices need to be iteratively pushed to store.
   // This is a very expensive operation and hence should be charged very high.
+  // No entry is made in the store if "v" is an empty map.
   std::function<void(BVec &, ScillaVal &)> mapHandler = [](BVec &keyAcc, ScillaVal &v)
   {
     assert(v.ValType == ScillaVal::Map);
@@ -120,8 +119,6 @@ bool updateStateValue(const BVec &query, const BVec &value)
     }
   }
   mapHandler(keyBase, v);
-
-  return true;
 }
 
 ```
@@ -132,9 +129,10 @@ BC will provide the following APIs for fetching and updating state variables tha
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
-// @query is serialized ScillaQuery while @value is serialized ScillaVal
+// @query is serialized ScillaQuery while @value is serialized ScillaVal.
+// Return false if @query not found in database.
 bool fetchStateValue(const BVec &query, BVec &value);
-bool updateStateValue(const BVec &query, const BVec &value);
+void updateStateValue(const BVec &query, const BVec &value);
 ```
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
@@ -146,7 +144,7 @@ To enable SRTL to call functions in BC without having build dependence on BC cod
 
 ```cpp
 typedef std::function<bool(const BVec &query, BVec &value)> FetchStateValueType;
-typedef std::function<bool(const BVec &query, const BVec &value)> UpdateStateValueType;
+typedef std::function<void(const BVec &query, const BVec &value)> UpdateStateValueType;
 
 void registerFetchStateValue(FetchStateValueType f);
 void registerUpdateStateValue(UpdateStateValueType f);
