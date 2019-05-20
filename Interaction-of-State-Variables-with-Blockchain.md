@@ -71,12 +71,13 @@ message ScillaQuery {
 We now detail out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`.
 
 ```cpp
-bool fetchStateValue(ScillaQuery &query, ScillaVal &value)
+typedef std::vector<unsigned char> BVec;
+bool fetchStateValue(const BVec &query, BVec &value)
 {
   
 }
 
-bool updateStateValue(ScillaQuery &query, const ScillaVal &value)
+bool updateStateValue(const BVec &query, const BVec &value)
 {
   
 }
@@ -90,8 +91,8 @@ BC will provide the following APIs for fetching and updating state variables tha
 ```cpp
 typedef std::vector<unsigned char> BVec;
 // @query is serialized ScillaQuery while @value is serialized ScillaVal
-bool fetchStateValue(const std::vector<BVec> &query, BVec &value);
-bool updateStateValue(const std::vector<BVec> &query, const BVec &value);
+bool fetchStateValue(const BVec &query, BVec &value);
+bool updateStateValue(const BVec &query, const BVec &value);
 ```
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
@@ -102,10 +103,8 @@ Note: The inter-process-communication b/w Scilla interpreter and BC implements t
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
 
 ```cpp
-typedef std::function<bool(const std::vector<BVec> &query, BVec &value)>
-        FetchStateValueType;
-typedef std::function<bool(const std::vector<BVec> &query, const BVec &value)>
-        UpdateStateValueType;
+typedef std::function<bool(const BVec &query, BVec &value)> FetchStateValueType;
+typedef std::function<bool(const BVec &query, const BVec &value)> UpdateStateValueType;
 
 void registerFetchStateValue(FetchStateValueType f);
 void registerUpdateStateValue(UpdateStateValueType f);
