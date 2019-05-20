@@ -30,10 +30,11 @@ To enable SRTL to call functions in BC without having build dependence on BC cod
 
 ```cpp
 typedef std::function<bool(std::string name, BVec &value)>
-        fetchStateValueType;
+        FetchStateValueType;
 typedef std::function<bool(std::string name, const BVec &value)>
-        updateStateValueType;
-void registerFetchStateValue(fetchStateValueType f);
+        UpdateStateValueType;
+
+void registerFetchStateValue(FetchStateValueType f);
 void registerUpdateStateValue(UpdateStateValueType f);
 
 ```
