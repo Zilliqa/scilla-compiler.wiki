@@ -84,7 +84,37 @@ bool updateStateValue(const BVec &query, const BVec &value)
   ScillaQuery &q = ProtoBuf.deserialize(query);
   ScillaVal &v = ProtoBuf.deserialize(value);
 
-  
+  // Form the base of the key into leveldb.
+  BVec keyBase = contr_addr + "." + q.name;
+
+  if (q.indices > q.mapDepth) {
+    // This is an error.
+    return false
+  } else if (q.indices == q.mapDepth) {
+    // v is not a map and can be just pushed into the store.
+    assert(v.ValType == bytes);
+    db->Put(v.bval);
+    return true;
+  }
+
+  // v is a map variable and indices need to be iteratively pushed to store.
+  // This is a very expensive operation and hence should be charged very high.
+  std::function<void(BVec &, ScillaVal &)> mapHandler = [](BVec &keyAcc, ScillaVal &v)
+  {
+    assert(v.ValType == ScillaVal::Map);
+    foreach (MapEntry entry : v.mval.entries) {
+      // Insert each key<->val pair to the backend database.
+      BVec index(keyAcc);
+      index.insert(index.end(), "." + entry.key);
+      if (entry.val == ScillaVal.Map) {
+        // We haven't reached the deepest nesting.
+        mapHandler(index, entry.val.mval);
+      } else {
+        db->Put(index, entry.val.bval);
+      }
+    }
+  }
+  mapHandler(keyBase, v);
 }
 
 ```
