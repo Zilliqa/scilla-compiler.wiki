@@ -11,7 +11,7 @@ SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/s
 
 `BVec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `BVec` values.
 
-Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/). While exchange of Map values b/w SRTL and BC is in RLP, BC is free to store Maps using any means based on its' internal design. When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices, summed up with the size of the fetched value itself (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
+Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/). While exchange of Map values b/w SRTL and BC uses protobuf, BC is free to store Maps using any means based on its' internal design. When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices, summed up with the size of the fetched value itself (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
 
 ### Setting up variable storage
 
@@ -42,7 +42,7 @@ bool getMapValue(std::string name, const std::vector<BVec> &indices, BVec &value
 bool setMapValue(std::string name, const std::vector<BVec> &indices, const BVec &value);
 ```
 
-While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (in RLP encoding) when
+While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when
  - get/setValue on a Map variable
  - get/setMapValue on a Map variable with number of indices specified strictly lesser than the maximum.
 
