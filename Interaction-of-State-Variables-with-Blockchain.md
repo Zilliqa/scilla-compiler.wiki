@@ -17,7 +17,7 @@ When all indices are provided, it is assumed that each access has a cost that is
 
 #### Protocol Buffer (de)serialization
 
-The following protobuf code shows encoding of Scilla's queries to the blockchain for fetching and updating state variables and how the variables' values are encoded.
+The following protobuf code shows encoding of Scilla's queries to BC for fetching and updating state variables and how the variables' values are encoded.
 
 ```protobuf
 syntax = "proto2";
@@ -58,14 +58,25 @@ message ScillaVal {
  */
 message ScillaQuery {
   required string name = 1;
-  // If the value being queried is a Map and the number of indices specified                                                                                                                                       
-  // is less than the Map's nesting depth, then the associated ScillaVal of                                                                                                                                        
+  // Max nesting depth of this Scilla state variable (0 for non-maps)                                                                                                                                              
+  required uint32 maxDepth = 2;
+  // If indices < maxDepth, then the associated ScillaVal                                                                                                                                                          
   // will have ScillaVal.ValType = ScillaVal.Map.                                                                                                                                                                  
-  repeated bytes indices = 2;
+  repeated bytes indices = 3;
 }
 ```
 
+#### Level-DB Actions
 
+We now detail out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`.
+
+```cpp
+bool fetchStateValue(ScillaQuery &query, ScillaVal &value)
+{
+  
+}
+
+```
 
 ### APIs for state variable fetch and update
 
@@ -79,6 +90,8 @@ bool updateStateValue(const std::vector<BVec> &query, const BVec &value);
 ```
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
+
+Note: The inter-process-communication b/w the Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
 ### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
