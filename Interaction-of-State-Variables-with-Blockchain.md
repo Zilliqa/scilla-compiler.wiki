@@ -93,8 +93,11 @@ bool fetchStateValue(const BVec &query, BVec &value)
     }
     // Result will be written to v.bval, assuming ProtoBuf's bytes is compatible
     //  with leveldb bytes. If not, do conversion b/w the two.
-    db->Get(index, v.bval).ok();
+    return db->Get(index, v.bval).ok();
   }
+
+  // We're fetching a Map value. Need to iterate level-db lexicographically.
+  
 }
 
 // Update state variable in level-db to value provided by Scilla
@@ -113,6 +116,7 @@ void updateStateValue(const BVec &query, const BVec &value)
     BVec index(keyBase);
     // Append indices to the base key.
     for (unsigned idx = 0; idx < indices.size(); idx++) {
+      index.insert(index.end(), ".");
       index.insert(index.end(), indices[idx].begin(), indices[idx].end());
     }
     db->Put(index, v.bval);
@@ -136,7 +140,13 @@ void updateStateValue(const BVec &query, const BVec &value)
       }
     }
   }
-  mapHandler(keyBase, v);
+  BVec index(keyBase);
+  // Append indices to the base key.
+  for (unsigned idx = 0; idx < indices.size(); idx++) {
+    index.insert(index.end(), ".");
+    index.insert(index.end(), indices[idx].begin(), indices[idx].end());
+  }
+  mapHandler(index, v);
 }
 
 ```
