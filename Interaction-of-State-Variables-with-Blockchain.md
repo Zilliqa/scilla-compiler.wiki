@@ -11,7 +11,61 @@ SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/s
 
 `BVec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `BVec` values.
 
-Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/). While exchange of (Map) values b/w SRTL and BC uses protobuf, BC is free to store Maps using any means based on its' internal design. When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices, summed up with the size of the fetched value itself (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
+Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/) (see next). 
+
+When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices, summed up with the size of the fetched value itself (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
+
+#### Protocol Buffer (de)serialization
+
+The following protobuf code shows encoding of Scilla's queries to the blockchain for fetching and updating state variables and how the variables' values are encoded.
+
+```protobuf
+syntax = "proto2";
+
+/*                                                                                                                                                                                                                 
+ * Communication b/w Scilla and the blockchain for fetching                                                                                                                                                        
+ * and updating state variables involve transfer of values.                                                                                                                                                        
+ *                                                                                                                                                                                                                 
+ * Scilla values are either sequence of bytes, or a Map.                                                                                                                                                           
+ *                                                                                                                                                                                                                 
+ * All non-Map Scilla variables are encoded as byte sequences                                                                                                                                                      
+ * by Scilla and the blockchain is unaware of it.                                                                                                                                                                  
+ */
+message ScillaVal {
+
+  oneof ValType {
+    bytes bval = 1;
+    Map mval = 2;
+  }
+
+  // Unfortunately, we cannot use Protol Buffer's Maps                                                                                                                                                             
+  // as "bytes" keys are not allowed. So we define our own.                                                                                                                                                        
+  message Map {
+    message MapEntry {
+      required bytes key = 1;
+      required ScillaVal val = 2;
+    }
+    repeated MapEntry entries = 1;
+  }
+}
+
+/*                                                                                                                                                                                                                 
+ * A value fetch or update query by Scilla to the blockchain will                                                                                                                                                  
+ * will be described by this message.                                                                                                                                                                              
+ *                                                                                                                                                                                                                 
+ * For value fetch, the retun value will be a ScillaVal while for                                                                                                                                                  
+ * value update, the query will be accompanied by a ScillaVal.                                                                                                                                                     
+ */
+message ScillaQuery {
+  required string name = 1;
+  // If the value being queried is a Map and the number of indices specified                                                                                                                                       
+  // is less than the Map's nesting depth, then the associated ScillaVal of                                                                                                                                        
+  // will have ScillaVal.ValType = ScillaVal.Map.                                                                                                                                                                  
+  repeated bytes indices = 2;
+}
+```
+
+
 
 ### APIs for state variable fetch and update
 
@@ -19,8 +73,9 @@ BC will provide the following APIs for fetching and updating state variables tha
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
-bool fetchStateValue(std::string name, const std::vector<BVec> &indices, BVec &value);
-bool updateStateValue(std::string name, const std::vector<BVec> &indices, const BVec &value);
+// @query is serialized ScillaQuery while @value is serialized ScillaVal
+bool fetchStateValue(const std::vector<BVec> &query, BVec &value);
+bool updateStateValue(const std::vector<BVec> &query, const BVec &value);
 ```
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
@@ -29,9 +84,9 @@ While the basic operations of these functions are straight-forward, it is to be 
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
 
 ```cpp
-typedef std::function<bool(std::string name, BVec &value)>
+typedef std::function<bool(const std::vector<BVec> &query, BVec &value)>
         FetchStateValueType;
-typedef std::function<bool(std::string name, const BVec &value)>
+typedef std::function<bool(const std::vector<BVec> &query, const BVec &value)>
         UpdateStateValueType;
 
 void registerFetchStateValue(FetchStateValueType f);
