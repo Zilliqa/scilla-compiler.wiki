@@ -81,19 +81,20 @@ bool fetchStateValue(const BVec &query, BVec &value)
 
   // Form the base of the key into leveldb.
   BVec keyBase = contr_addr + "." + q.name;
+  BVec keyReady(keyBase);
+  // Append indices to the base key.
+  for (unsigned idx = 0; idx < q.indices.size(); idx++) {
+    keyReady.insert(keyReady.end(), ".");
+    keyReady.insert(keyReady.end(), q.indices[idx].begin(), q.indices[idx].end());
+  }
 
   assert (q.indices <= q.mapDepth);
   if (q.indices == q.mapDepth) {
     // result will not be a map and can be just fetched into the store.
     v.ValType = bytes;
-    BVec index(keyBase);
-    // Append indices to the base key.
-    for (unsigned idx = 0; idx < indices.size(); idx++) {
-      index.insert(index.end(), indices[idx].begin(), indices[idx].end());
-    }
     // Result will be written to v.bval, assuming ProtoBuf's bytes is compatible
     //  with leveldb bytes. If not, do conversion b/w the two.
-    return db->Get(index, v.bval).ok();
+    return db->Get(keyReady, v.bval).ok();
   }
 
   // We're fetching a Map value. Need to iterate level-db lexicographically.
@@ -108,18 +109,18 @@ void updateStateValue(const BVec &query, const BVec &value)
 
   // Form the base of the key into leveldb.
   BVec keyBase = contr_addr + "." + q.name;
+  BVec keyReady(keyBase);
+  // Append indices to the base key.
+  for (unsigned idx = 0; idx < q.indices.size(); idx++) {
+    keyReady.insert(keyReady.end(), ".");
+    keyReady.insert(keyReady.end(), q.indices[idx].begin(), q.indices[idx].end());
+  }
 
   assert (q.indices <= q.mapDepth);
   if (q.indices == q.mapDepth) {
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
-    BVec index(keyBase);
-    // Append indices to the base key.
-    for (unsigned idx = 0; idx < indices.size(); idx++) {
-      index.insert(index.end(), ".");
-      index.insert(index.end(), indices[idx].begin(), indices[idx].end());
-    }
-    db->Put(index, v.bval);
+    db->Put(keyReady, v.bval);
   }
 
   // v is a map variable and indices need to be iteratively pushed to store.
@@ -140,13 +141,7 @@ void updateStateValue(const BVec &query, const BVec &value)
       }
     }
   }
-  BVec index(keyBase);
-  // Append indices to the base key.
-  for (unsigned idx = 0; idx < indices.size(); idx++) {
-    index.insert(index.end(), ".");
-    index.insert(index.end(), indices[idx].begin(), indices[idx].end());
-  }
-  mapHandler(index, v);
+  mapHandler(keyReady, v);
 }
 
 ```
