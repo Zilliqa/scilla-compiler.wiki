@@ -11,7 +11,7 @@ SRTL, and all of the [Scilla Virtual Machine (SVM)](https://github.com/Zilliqa/s
 
 `BVec` values are encoded as `std::vector<unsigned char>`. It is the responsibility of SRTL to serialize values of Scilla's primitive types and ADTs into `BVec` values.
 
-Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the maximum. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/) (see next). 
+Map typed values require extra discussion because of the requirement of serializing whole Maps. This requirement arises when the Scilla program accesses a map variable with lesser indices (including 0) than the depth of the Map variable. In other words, Scilla programs can operate on entire Maps, treating them as immutable values, and we need a way to encode them. Map values are encoded using [protobuf](https://developers.google.com/protocol-buffers/) (see next). 
 
 When all indices are provided, it is assumed that each access has a cost that is constant factor of the number of indices, summed up with the size of the fetched value itself (and gas charged accordingly). When Map values are communicated as a whole, the gas charged will be linear in the cost of the size of the Map value (which will be the sum of sizes of keys and values).
 
@@ -68,17 +68,22 @@ message ScillaQuery {
 
 #### Level-DB Actions
 
-We now detail out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`.
+We now detail (via C++ like pseudo-code) out how Scilla states are laid out in the backend Level-DB database and how BC fetches and updates it based on `ScillaQuery`.
 
 ```cpp
 typedef std::vector<unsigned char> BVec;
+// Fetch state variable from level-db and provide to Scilla
 bool fetchStateValue(const BVec &query, BVec &value)
 {
   
 }
 
+// Update state variable in level-db to value provided by Scilla
 bool updateStateValue(const BVec &query, const BVec &value)
 {
+  ScillaQuery &q = ProtoBuf.deserialize(query);
+  ScillaVal &v = ProtoBuf.deserialize(value);
+
   
 }
 
@@ -99,7 +104,7 @@ While the basic operations of these functions are straight-forward, it is to be 
 
 Note: The inter-process-communication b/w Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
-### Registration of callbacks
+#### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
 
 ```cpp
