@@ -59,8 +59,8 @@ message ScillaVal {
 message ScillaQuery {
   required string name = 1;
   // Max nesting depth of this Scilla state variable (0 for non-maps)                                                                                                                                              
-  required uint32 maxDepth = 2;
-  // If indices < maxDepth, then the associated ScillaVal                                                                                                                                                          
+  required uint32 mapDepth = 2;
+  // If indices < mapDepth, then the associated ScillaVal                                                                                                                                                          
   // will have ScillaVal.ValType = ScillaVal.Map.                                                                                                                                                                  
   repeated bytes indices = 3;
 }
