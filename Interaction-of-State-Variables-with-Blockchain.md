@@ -98,7 +98,11 @@ bool fetchStateValue(const BVec &query, BVec &value)
   }
 
   // We're fetching a Map value. Need to iterate level-db lexicographically.
-  
+  leveldb::Iterator* it = db->NewIterator(leveldb::ReadOptions());
+  for (it->Seek(keyReady); isPrefix(keyRead, it->key()) && it->Valid(); it->Next) {
+     // Add it->value(), even if it's an empty Map into v.
+     // If intermediate keys are not present in "v", they will have to be created.
+  }
 }
 
 // Update state variable in level-db to value provided by Scilla
