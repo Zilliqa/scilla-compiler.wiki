@@ -129,6 +129,13 @@ void updateStateValue(const BVec &query, const BVec &value)
   std::function<void(BVec &, ScillaVal &)> mapHandler = [](BVec &keyAcc, ScillaVal &v)
   {
     assert(v.ValType == ScillaVal::Map);
+    if (v.mval.entries.size() == 0) {
+      // We have an empty map. Insert an entry for keyAcc in
+      // the store to indicate that the key itself exists.
+      BVec val = ProtoBuf.serialize(entry.val.mval);
+      db->Put(keyAcc, val);
+      return;
+    }
     foreach (MapEntry entry : v.mval.entries) {
       // Insert each key<->val pair to the backend database.
       BVec index(keyAcc);
