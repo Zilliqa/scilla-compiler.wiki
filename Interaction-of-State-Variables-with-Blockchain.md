@@ -99,7 +99,12 @@ bool fetchStateValue(const BVec &query, BVec &value)
 
   // We're fetching a Map value. Need to iterate level-db lexicographically.
   leveldb::Iterator* it = db->NewIterator(leveldb::ReadOptions());
-  for (it->Seek(keyReady); isPrefix(keyRead, it->key()) && it->Valid(); it->Next) {
+  it->Seek(keyReady));
+  if (!isPrefix(keyRead, it->key()) {
+    // no entry.
+    return false;
+  }
+  for (it->Seek(keyReady); isPrefix(keyReady, it->key()) && it->Valid(); it->Next) {
      // Add it->value(), even if it's an empty Map into v.
      // If intermediate keys are not present in "v", they will have to be created.
   }
@@ -140,7 +145,7 @@ void updateStateValue(const BVec &query, const BVec &value)
       db->Put(keyAcc, val);
       return;
     }
-    foreach (MapEntry entry : v.mval.entries) {
+    for (MapEntry entry : v.mval.entries) {
       // Insert each key<->val pair to the backend database.
       BVec index(keyAcc);
       index.insert(index.end(), "." + entry.key);
