@@ -129,6 +129,12 @@ void updateStateValue(const BVec &query, const BVec &value)
   }
 
   assert (q.indices <= q.mapDepth);
+
+  if (q.deleteMapKey) {
+    assert(q.indices >= 1)
+    db->Delete(keyReady);
+  }
+
   if (q.indices == q.mapDepth) {
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
