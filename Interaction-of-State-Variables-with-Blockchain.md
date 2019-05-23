@@ -65,6 +65,7 @@ message ScillaQuery {
   repeated bytes indices = 3;
   // If deleteMapKey is true, then the ScillaVal argument for this
   // ScillaQuery is ignored and the key is deleted (if exists) from db.
+  // assert (mapDepth > 0 && indices > 0)
   required bool deleteMapKey = 4;
 }
 ```
