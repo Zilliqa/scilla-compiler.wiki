@@ -113,19 +113,16 @@ bool fetchStateValue(const BVec &query, BVec &value)
     // split key with "." as separator. FIXME: This is risky since a `ByStrX`
     // Scilla key may happen to contain "." and we're splitting there !
     std::vector<BVec> indices = splitKey(removePrefix(keyReady, it->key()), ".");
+    unsigned n = indices.size();
     if (q.indices.size() + indices.size() < q.mapDepth) {
       // We have to fetch a map value for "it". but since we don't store map 
-      // values except for empty maps, this must be an empty map value.
-      BVec fval = it->val();
-      assert("fval is a protobuf encoded empty map");
-      unsigned n = indices.size();
+      // values except for empty maps, this must be a protobuf-encoded empty map value.
+      assert("it->val() is a protobuf encoded empty map");
       v.mval[indices[0]][indices[1]]...[indices[n]].ValType = ScillaVal::MapType;
-      v.mval[indices[0]][indices[1]]...[indices[n]].mval = fval;
     } else {
-      // Add an entry in v.mval for v.mval[indices...]
       v.mval[indices[0]][indices[1]]...[indices[n]].ValType = bytes;
-      v.mval[indices[0]][indices[1]]...[indices[n]].bval = it->val();
     }
+    v.mval[indices[0]][indices[1]]...[indices[n]].mval = it->val();
   }
 }
 
