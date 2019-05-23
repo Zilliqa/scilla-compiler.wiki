@@ -133,12 +133,14 @@ void updateStateValue(const BVec &query, const BVec &value)
   if (q.deleteMapKey) {
     assert(q.indices >= 1)
     db->Delete(keyReady);
+    return;
   }
 
   if (q.indices == q.mapDepth) {
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
     db->Put(keyReady, v.bval);
+    return;
   }
 
   // v is a map variable and indices need to be iteratively pushed to store.
