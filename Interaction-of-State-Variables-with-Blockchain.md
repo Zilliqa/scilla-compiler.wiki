@@ -118,12 +118,31 @@ bool fetchStateValue(const BVec &query, BVec &value)
       // We have to fetch a map value for "it". but since we don't store map 
       // values except for empty maps, this must be a protobuf-encoded empty map value.
       assert("it->val() is a protobuf encoded empty map");
-      v.mval[indices[0]][indices[1]]...[indices[n]].ValType = ScillaVal::MapType;
+      // This below mval[][][] syntax is a convenience notation for calling
+      // `createNestedMap` defined below. In real code, use `createNestedMap`.
+      v.mval[indices[0]][indices[1]]...[indices[n]].ValType = ScillaVal::Map;
     } else {
       v.mval[indices[0]][indices[1]]...[indices[n]].ValType = bytes;
     }
     v.mval[indices[0]][indices[1]]...[indices[n]].mval = it->val();
   }
+}
+
+// Create a series of nested maps in @v for @indices
+ScillaVal &createdNestedMap(std::vector<BVec> indices, ScillaVal &v)
+{
+  ScillaVal &uv = v;
+  for (unsigned i = 0; i < indices.size(); i++) {
+    if (uv.mval.Contains(indices[i]) {
+       // index already exists, just go forward.
+       uv = uv.mval.Get(indices[i]);
+    } else {
+        // index doesn't exist, create a new submap.
+        ScillaVal::Map *newMap = new ScillaVal::Map;
+        uv.mval.insert(indices[i], newMap);
+        uv = newMap;
+  }
+  return uv;
 }
 
 // Update state variable in level-db to value provided by Scilla
