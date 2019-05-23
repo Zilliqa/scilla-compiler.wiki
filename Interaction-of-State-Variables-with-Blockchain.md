@@ -107,7 +107,7 @@ bool fetchStateValue(const BVec &query, BVec &value)
     // no entry.
     return false;
   }
-  for (; isPrefix(keyReady, it->key()) && it->Valid(); it->Next) {
+  for (; isPrefix(keyReady, it->key()) && it->Valid(); it->Next()) {
      // Add it->value(), even if it's an empty Map into v.
      // If intermediate keys are not present in "v", they will have to be created.
   }
