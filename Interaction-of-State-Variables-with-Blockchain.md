@@ -109,8 +109,20 @@ bool fetchStateValue(const BVec &query, BVec &value)
     return false;
   }
   for (; isPrefix(keyReady, it->key()) && it->Valid(); it->Next()) {
-     // Add it->value(), even if it's an empty Map into v.
-     // If intermediate keys are not present in "v", they will have to be created.
+    // split key with "." as separator. FIXME: This is risky since a `ByStrX`
+    // Scilla key may happen to contain "." and we're splitting there !
+    std::vector<BVec> indices = splitKey(it->key(), ".");
+    if (indices.size() < q.mapDepth) {
+      // We have to fetch a map value. but since we don't store map values except for
+      // empty maps, this must be an empty map value.
+      BVec fval = it->val();
+      assert("fval is a protobuf encoded empty map");
+      v.bval = fval;
+    } else {
+      for (unsigned idx = 0; idx < indices.size(); idx++) {
+        
+      }
+    }
   }
 }
 
