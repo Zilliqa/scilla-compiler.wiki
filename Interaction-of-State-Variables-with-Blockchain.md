@@ -102,6 +102,7 @@ bool fetchStateValue(const BVec &query, BVec &value)
   }
 
   // We're fetching a Map value. Need to iterate level-db lexicographically.
+  v.ValType = ScillaVal::Map;
   leveldb::Iterator* it = db->NewIterator(leveldb::ReadOptions());
   it->Seek(keyReady));
   if (!isPrefix(keyRead, it->key()) {
@@ -111,17 +112,19 @@ bool fetchStateValue(const BVec &query, BVec &value)
   for (; isPrefix(keyReady, it->key()) && it->Valid(); it->Next()) {
     // split key with "." as separator. FIXME: This is risky since a `ByStrX`
     // Scilla key may happen to contain "." and we're splitting there !
-    std::vector<BVec> indices = splitKey(it->key(), ".");
-    if (indices.size() < q.mapDepth) {
-      // We have to fetch a map value. but since we don't store map values except for
-      // empty maps, this must be an empty map value.
+    std::vector<BVec> indices = splitKey(removePrefix(keyReady, it->key()), ".");
+    if (q.indices.size() + indices.size() < q.mapDepth) {
+      // We have to fetch a map value for "it". but since we don't store map 
+      // values except for empty maps, this must be an empty map value.
       BVec fval = it->val();
       assert("fval is a protobuf encoded empty map");
-      v.bval = fval;
+      unsigned n = indices.size();
+      v.mval[indices[0]][indices[1]]...[indices[n]].ValType = ScillaVal::MapType;
+      v.mval[indices[0]][indices[1]]...[indices[n]].mval = fval;
     } else {
-      for (unsigned idx = 0; idx < indices.size(); idx++) {
-        
-      }
+      // Add an entry in v.mval for v.mval[indices...]
+      v.mval[indices[0]][indices[1]]...[indices[n]].ValType = bytes;
+      v.mval[indices[0]][indices[1]]...[indices[n]].bval = it->val();
     }
   }
 }
