@@ -184,7 +184,7 @@ void updateStateValue(const BVec &query, const BVec &value)
     if (v.mval.entries.size() == 0) {
       // We have an empty map. Insert an entry for keyAcc in
       // the store to indicate that the key itself exists.
-      BVec val = ProtoBuf.serialize(entry.val.mval);
+      BVec val = ProtoBuf.serialize(v.mval);
       db->Put(keyAcc, val);
       return;
     }
