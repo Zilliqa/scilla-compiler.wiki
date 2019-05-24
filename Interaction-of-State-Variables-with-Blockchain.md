@@ -105,7 +105,7 @@ bool fetchStateValue(const BVec &query, BVec &value)
   v.ValType = ScillaVal::Map;
   leveldb::Iterator* it = db->NewIterator(leveldb::ReadOptions());
   it->Seek(keyReady));
-  if (!isPrefix(keyRead, it->key()) {
+  if (!isPrefix(keyReady, it->key()) {
     // no entry.
     return false;
   }
@@ -145,6 +145,14 @@ ScillaVal &createdNestedMap(std::vector<BVec> indices, ScillaVal &v)
   return uv;
 }
 
+// Delete all indices in db that have a prefix @prefix.
+void deleteIndex(BVec &prefix)
+{
+    for (; isPrefix(prefix, it->key()) && it->Valid(); it->Next()) {
+      db->Delete(it->key());
+    }
+}
+
 // Update state variable in level-db to value provided by Scilla
 void updateStateValue(const BVec &query, const BVec &value)
 {
@@ -164,8 +172,13 @@ void updateStateValue(const BVec &query, const BVec &value)
 
   if (q.deleteMapKey) {
     assert(q.indices >= 1)
-    db->Delete(keyReady);
-    return;
+    BVec indices(keyReady);
+    for (unsigned i = 0; i < q.indices; i++) {
+      // indices += q.indices[i]
+      indices.insert(indices.end(), q.indices[i].begin(), q.indices.end());
+    }
+    // delete an entire submap if necessary.
+    deleteIndex(indices);
   }
 
   if (q.indices == q.mapDepth) {
@@ -178,6 +191,9 @@ void updateStateValue(const BVec &query, const BVec &value)
   // v is a map variable and indices need to be iteratively pushed to store.
   // This is a very expensive operation and hence should be charged very high.
   // No entry is made in the store if "v" is an empty map.
+  // Before we push a map variable to the store, we've to delete whatever entries
+  // it had earlier. So we do that.
+  deleteIndex(keyReady);
   std::function<void(BVec &, ScillaVal &)> mapHandler = [](BVec &keyAcc, ScillaVal &v)
   {
     assert(v.ValType == ScillaVal::Map);
