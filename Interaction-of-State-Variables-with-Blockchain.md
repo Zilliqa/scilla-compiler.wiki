@@ -63,10 +63,13 @@ message ScillaQuery {
   // If indices < mapDepth, then the associated ScillaVal                                                                                                                                                          
   // will have ScillaVal.ValType = ScillaVal.Map.                                                                                                                                                                  
   repeated bytes indices = 3;
-  // If deleteMapKey is true, then the ScillaVal argument for this
-  // ScillaQuery is ignored and the key is deleted (if exists) from db.
+  // If ignore is true, then the ScillaVal argument associated with
+  // ScillaQuery is ignored. This means that:
+  // 1. For `updateStateValue` the key is deleted (if exists) from db.
+  // 2. For `fetchStateValue` only `found` is set and used, but the actual
+  //    value itself is ignored by Scilla (and hence can be set to a dummy value).
   // assert (mapDepth > 0 && indices > 0)
-  required bool deleteMapKey = 4;
+  required bool ignoreval = 4;
 }
 ```
 
@@ -77,8 +80,9 @@ We now detail (via C++ like pseudo-code) out how Scilla states are laid out in t
 ```cpp
 typedef std::vector<unsigned char> BVec;
 // Fetch state variable from level-db and provide to Scilla.
-// Return false if not found.
-bool fetchStateValue(const BVec &query, BVec &value)
+// "found" is set based on whether a value is found or not.
+// Return value indicates error, if any.
+bool fetchStateValue(const BVec &query, BVec &value, bool &found)
 {
   ScillaQuery &q = ProtoBuf.deserialize(query);
   ScillaValue v;
@@ -98,7 +102,8 @@ bool fetchStateValue(const BVec &query, BVec &value)
     v.ValType = bytes;
     // Result will be written to v.bval, assuming ProtoBuf's bytes is compatible
     //  with leveldb bytes. If not, do conversion b/w the two.
-    return db->Get(keyReady, v.bval).ok();
+    found = db->Get(keyReady, v.bval).ok();
+    return true;
   }
 
   // We're fetching a Map value. Need to iterate level-db lexicographically.
@@ -107,7 +112,8 @@ bool fetchStateValue(const BVec &query, BVec &value)
   it->Seek(keyReady));
   if (!isPrefix(keyReady, it->key()) {
     // no entry.
-    return false;
+    found = false;
+    return true;
   }
   for (; isPrefix(keyReady, it->key()) && it->Valid(); it->Next()) {
     // split key with "." as separator. FIXME: This is risky since a `ByStrX`
@@ -126,6 +132,8 @@ bool fetchStateValue(const BVec &query, BVec &value)
     }
     v.mval[indices[0]][indices[1]]...[indices[n]].mval = it->val();
   }
+
+  return true;
 }
 
 // Create a series of nested maps in @v for @indices
@@ -154,7 +162,8 @@ void deleteIndex(BVec &prefix)
 }
 
 // Update state variable in level-db to value provided by Scilla
-void updateStateValue(const BVec &query, const BVec &value)
+// Return value indicates error. 
+bool updateStateValue(const BVec &query, const BVec &value)
 {
   ScillaQuery &q = ProtoBuf.deserialize(query);
   ScillaVal &v = ProtoBuf.deserialize(value);
@@ -185,7 +194,7 @@ void updateStateValue(const BVec &query, const BVec &value)
     // v is not a map and can be just pushed into the store.
     assert(v.ValType == bytes);
     db->Put(keyReady, v.bval);
-    return;
+    return true;
   }
 
   // v is a map variable and indices need to be iteratively pushed to store.
@@ -217,6 +226,7 @@ void updateStateValue(const BVec &query, const BVec &value)
     }
   };
   mapHandler(keyReady, v);
+  return true;
 }
 
 ```
@@ -228,9 +238,10 @@ BC will provide the following APIs for fetching and updating state variables tha
 ```cpp
 typedef std::vector<unsigned char> BVec;
 // @query is serialized ScillaQuery while @value is serialized ScillaVal.
-// Return false if @query not found in database.
-bool fetchStateValue(const BVec &query, BVec &value);
-void updateStateValue(const BVec &query, const BVec &value);
+// "@found: is set to false if @query not found in database.
+// Return value indicates error.
+bool fetchStateValue(const BVec &query, BVec &value, bool &found);
+bool updateStateValue(const BVec &query, const BVec &value);
 ```
 
 While the basic operations of these functions are straight-forward, it is to be noted that the value being passed (in either direction) can be a Map (protobuf serialized) when `indices.size()` is lesser than the nesting depth of the map.
@@ -241,8 +252,8 @@ Note: The inter-process-communication b/w Scilla interpreter and BC implements t
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
 
 ```cpp
-typedef std::function<bool(const BVec &query, BVec &value)> FetchStateValueType;
-typedef std::function<void(const BVec &query, const BVec &value)> UpdateStateValueType;
+typedef std::function<bool(const BVec &query, BVec &value, bool &found)> FetchStateValueType;
+typedef std::function<bool(const BVec &query, const BVec &value)> UpdateStateValueType;
 
 void registerFetchStateValue(FetchStateValueType f);
 void registerUpdateStateValue(UpdateStateValueType f);
