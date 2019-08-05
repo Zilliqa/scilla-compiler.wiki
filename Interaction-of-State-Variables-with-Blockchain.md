@@ -240,6 +240,8 @@ The map depth information will be serialized into a protobuf table (field name :
 
 The blockchain can, whenever it needs, get the value in this key, deserialize the protobuf table and use the information. It is suggested that it `assert` that the map depth for a field as stored in this table match the value that is part of every query by the Scilla interpreter.
 
+Note: While the information is made available to the blockchain at the end of a deployment invocation of the interpreter, during that run, the interpreter will make `updateStateValue` queries to the blockchain, to set the initial values of fields. During these queries, the blockchain will not yet have the map depth in it's storage. It has to rely on the information from the query itself.
+
 ### APIs for state variable fetch and update
 
 BC will provide the following APIs for fetching and updating state variables that can be called during contract execution. As mentioned earlier, these APIs will be registered in SRTL, by BC, as callbacks, enabling SRTL to call them.
