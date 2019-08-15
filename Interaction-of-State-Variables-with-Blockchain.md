@@ -219,7 +219,9 @@ bool updateStateValue(const BVec &query, const BVec &value)
       index.insert(index.end(), "." + entry.key);
       if (entry.val == ScillaVal.Map) {
         // We haven't reached the deepest nesting.
-        mapHandler(index, entry.val.mval);
+        if (!mapHandler(index, entry.val.mval)) {
+          return false;
+        }
       } else {
         db->Put(index, entry.val.bval);
       }
