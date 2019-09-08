@@ -78,6 +78,8 @@ While interpreters have advantages, typically they're [slower](http://www.cs.sfu
 Shown below are the various components and their interactions for the proposed Scilla
 Virtual Machine. This compiled Scilla execution model is based on the [LLVM](https://llvm.org/) compiler infrastructure. We now proceed to explain the various components in SVM.
 
+The Scilla virtual machine has components written in OCaml and C++ and interacts with the blockchain smart-contract module (BC) via C++ shared library calls.
+
 ```
                                     +----------------------+
                                     |   Blockchain Smart   |
