@@ -7,8 +7,8 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
 - [x] Simple dead code elimination - ([Issue](https://github.com/Zilliqa/scilla-backend/issues/6), [PR](https://github.com/Zilliqa/scilla-backend/pull/7))
 - [x] Monomorphize - Instantiate (specialize) polymorphic functions and types ([Issue](https://github.com/Zilliqa/scilla-backend/issues/1), [PR](https://github.com/Zilliqa/scilla-backend/pull/4)).
 - [x] Variable renaming pass for unique names in the global namespace ([Issue](https://github.com/Zilliqa/scilla-backend/issues/19), [PR](https://github.com/Zilliqa/scilla-backend/pull/20))
-- [x] Closure conversion - Eliminate closures and separate them into top-level functions with an environment. ([Issue](https://github.com/Zilliqa/scilla-backend/issues/3), [PR](https://github.com/Zilliqa/scilla-backend/pull/5))
 - [x] Match pattern simplification ([Issue](https://github.com/Zilliqa/scilla-backend/issues/16), [PR](https://github.com/Zilliqa/scilla-backend/pull/17))
+- [x] Closure conversion - Eliminate closures and separate them into top-level functions with an environment. ([Issue](https://github.com/Zilliqa/scilla-backend/issues/3), [PR](https://github.com/Zilliqa/scilla-backend/pull/5))
 - [x] Setup LLVM OCaml interface - Link to LLVM from OCaml and make sure we can use it to generate LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/2))
 - [ ] Translate AST to LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/9))
     * [ ] Design memory layout for Scilla literals (values) and translate them to LLVM-IR
