@@ -10,7 +10,7 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
 - [x] Match pattern simplification ([Issue](https://github.com/Zilliqa/scilla-backend/issues/16), [PR](https://github.com/Zilliqa/scilla-backend/pull/17))
 - [x] Define AST with non-currying semantics and translate to it. ([PR](https://github.com/Zilliqa/scilla-backend/pull/25))
 - [x] Closure conversion - Eliminate closures and separate them into top-level functions with an environment. ([Issue](https://github.com/Zilliqa/scilla-backend/issues/3), [PR](https://github.com/Zilliqa/scilla-backend/pull/5))
-- [x] Setup LLVM OCaml interface - Link to LLVM from OCaml and make sure we can use it to generate LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/2))
+- [x] Setup LLVM OCaml interface - Link to LLVM from OCaml and make sure we can use it to generate LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/2), [PR](https://github.com/Zilliqa/scilla-backend/pull/8))
 - [ ] Translate AST to LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/9))
     * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR
     * [x] Translate literals and `Constr` expressions to LLVM-IR
