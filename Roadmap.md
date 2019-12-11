@@ -15,8 +15,8 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR
     * [x] Translate literals and `Constr` expressions to LLVM-IR
     * [x] Support for building closures and translating functions and instructions that create/load/store environment.
-    * [ ] Translation of function application
-    * [ ] Translation of match statements
+    * [x] Translation of function application
+    * [x] Translation of match statements
     * [ ] Message literals
     * [ ] Wrapping values with type info for interaction with SRTL and support for Scilla values (with embedded types) in SRTL. This is going to be non-trivial.
     * [ ] Translate Builtins. Initially only one or two builtins for demonstration.
