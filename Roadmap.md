@@ -15,10 +15,10 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR
     * [x] Translate literals and `Constr` expressions to LLVM-IR
     * [x] Support for building closures and translating functions and instructions that create/load/store environment.
-    * [x] Translation of function application [commit] (https://github.com/Zilliqa/scilla-backend/commit/61ee2d97e38bc1b641bb1b84f260f2b2f55874)
-    * [x] Translation of match statements [commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d)
+    * [x] Translation of function application ([commit](https://github.com/Zilliqa/scilla-backend/commit/61ee2d97e38bc1b641bb1b84f260f2b2f55874))
+    * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
     * [ ] Message literals
-    * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR [commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405)
+    * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
     * [ ] Translate Builtins. Initially only one or two builtins for demonstration.
 
 ### The virtual machine
@@ -31,7 +31,7 @@ The virtual machine, written in C++ as a library linked to the main blockchain, 
 ### The Scilla runtime library
 This library written in C++, provides utilities for operations that need not be part of the generated code, but can instead be just called.
 - [x] Setup a build system
-- [x] Define a representation for Scilla types, to be used to tag values [file](https://github.com/Zilliqa/scilla-vm/commits/master/libsrtl/scilla_types.h).
+- [x] Define a representation for Scilla types, to be used to tag values ([file])(https://github.com/Zilliqa/scilla-vm/commits/master/libsrtl/scilla_types.h).
 - [ ] Work with in-memory Scilla values with embedded type info. Maybe serialize to JSON to begin with.
 - [ ] A parser for Scilla types.
 - [ ] Encode into in-memory Scilla values. Maybe deserialize JSON values to being with.
