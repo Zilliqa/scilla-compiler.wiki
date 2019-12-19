@@ -31,7 +31,7 @@ The virtual machine, written in C++ as a library linked to the main blockchain, 
 ### The Scilla runtime library
 This library written in C++, provides utilities for operations that need not be part of the generated code, but can instead be just called.
 - [x] Setup a build system
-- [x] Define a representation for Scilla types, to be used to tag values ([file])(https://github.com/Zilliqa/scilla-vm/commits/master/libsrtl/scilla_types.h).
+- [x] Define a representation for Scilla types, to be used to tag values ([file])https://github.com/Zilliqa/scilla-vm/commits/master/libsrtl/scilla_types.h).
 - [ ] Work with in-memory Scilla values with embedded type info. Maybe serialize to JSON to begin with.
 - [ ] A parser for Scilla types.
 - [ ] Encode into in-memory Scilla values. Maybe deserialize JSON values to being with.
