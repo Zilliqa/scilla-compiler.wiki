@@ -261,18 +261,6 @@ While the basic operations of these functions are straight-forward, it is to be 
 
 Note: The inter-process-communication b/w Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
-#### Registration of callbacks
-To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
-
-```cpp
-typedef std::function<bool(const BVec &query, BVec &value, bool &found)> FetchStateValueType;
-typedef std::function<bool(const BVec &query, const BVec &value)> UpdateStateValueType;
-
-void registerFetchStateValue(FetchStateValueType f);
-void registerUpdateStateValue(UpdateStateValueType f);
-
-```
-
 ### Fetching states of other contracts
 
 Scilla contracts allow read only accesses to fields of other contracts. To support this, the blockchain must additionally provide the below service:
@@ -291,3 +279,15 @@ To be able support this, the blockchain must store, similar to how it stores "ma
 ### Contract and field metadata in the database
 
 Considering that for every contract we now need to store not only the map-depth of fields, but also their types, and possibly other metadata (such as annotations for sharding), we accompany each field with a `_metadata` entry. i.e., instead of a `contr_addr + "." + "_fields_map_depth"` table as described earlier, we can have a more generic `contr_addr + "." + "_metadata"` table, which in addition to `fields_map_depth` will contain other entries such as `type`, `sharding_annotation` and `contract_version`.
+
+### Registration of callbacks
+To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
+
+```cpp
+typedef std::function<bool(const BVec &query, BVec &value, bool &found)> FetchStateValueType;
+typedef std::function<bool(const BVec &query, const BVec &value)> UpdateStateValueType;
+
+void registerFetchStateValue(FetchStateValueType f);
+void registerUpdateStateValue(UpdateStateValueType f);
+
+```
