@@ -272,3 +272,19 @@ void registerFetchStateValue(FetchStateValueType f);
 void registerUpdateStateValue(UpdateStateValueType f);
 
 ```
+
+### Fetching states of other contracts
+
+Scilla contracts allow read only accesses to fields of other contracts. To support this, the blockchain must additionally provide the below service:
+
+```bool fetchExternalStateValue(const std::string &addr, const BVec &query, BVec &value, bool &found, BVec &type)```
+ The semantics of this function is expected to be identical to that of `fetchStateValue`, except that it takes an additional input `addr` conveying the address (as a hexademical string) the contract whose field needs to be fetched. There is also an additional output `type` which, upon success must be filled by the blockchain to contain the type string of the field. The definition of success is similar to that of `fetchStateValue`, and a fail happens when
+  - The contract at `addr` doesn't contain the requested field.
+  - The version of the external contract is not the same as the contract being executed.
+  - For any reason that `fetchStateValue` itself can fail.
+
+To be able support this, the blockchain must store, similar to how it stores "map depth", the type string of fields, and also the version of every deployed contract (in order to avoid fetching the init JSON of the contract and looking that up for version).
+
+### Contract and field metadata in the database
+
+Considering that for every contract we now need to store not only the map-depth of fields, but also their types, and possibly other metadata (such as annotations for sharding), we accompany each field with a `_metadata` entry. i.e., instead of a `contr_addr + "." + "_fields_map_depth"` table as described earlier, we can have a more generic `contr_addr + "." + "_metadata"` table, which in addition to `fields_map_depth` will contain other entries such as `type`, `sharding_annotation` and `contract_version`.
