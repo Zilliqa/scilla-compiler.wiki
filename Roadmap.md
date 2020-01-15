@@ -26,6 +26,8 @@ The virtual machine, written in C++ as a library linked to the main blockchain, 
 - [x] Setup a build system
 - [x] Setup LLVM MC-JIT (or ORC-JIT) skeleton code
 - [x] End-to-end execution
+- [ ] A unit test framework to execute an expression, print
+the result and compare.
 - [ ] Setup caching of compiled code
 
 ### The Scilla runtime library
@@ -33,8 +35,6 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] Setup a build system
 - [x] Define a representation for Scilla types, to be used to tag values ([file](https://github.com/Zilliqa/scilla-vm/blob/master/libsrtl/scilla_types.h)).
 - [x] Print Scilla values (with attached type info to enable testing.
-- [ ] A unit test framework to execute an expression, print a
-the result and compare.
 - [ ] Serialize values (with attached type info) to JSON. 
 - [ ] A parser for Scilla types.
 - [ ] Encode into in-memory Scilla values. Maybe deserialize JSON values to begin with.
