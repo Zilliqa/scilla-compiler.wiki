@@ -34,7 +34,7 @@ the result and compare.
 This library written in C++, provides utilities for operations that need not be part of the generated code, but can instead be just called.
 - [x] Setup a build system
 - [x] Define a representation for Scilla types, to be used to tag values ([file](https://github.com/Zilliqa/scilla-vm/blob/master/libsrtl/scilla_types.h)).
-- [x] Print Scilla values (with attached type info to enable testing.
+- [x] Print Scilla values (with attached type info) to enable testing.
 - [ ] Serialize values (with attached type info) to JSON. 
 - [ ] A parser for Scilla types.
 - [ ] Encode into in-memory Scilla values. Maybe deserialize JSON values to begin with.
