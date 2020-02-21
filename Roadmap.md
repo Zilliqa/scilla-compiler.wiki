@@ -12,9 +12,9 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
 - [x] Closure conversion - Eliminate closures and separate them into top-level functions with an environment. ([Issue](https://github.com/Zilliqa/scilla-backend/issues/3), [PR](https://github.com/Zilliqa/scilla-backend/pull/5))
 - [x] Setup LLVM OCaml interface - Link to LLVM from OCaml and make sure we can use it to generate LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/2), [PR](https://github.com/Zilliqa/scilla-backend/pull/8))
 - [ ] Translate AST to LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/9))
-    * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR
-    * [x] Translate literals and `Constr` expressions to LLVM-IR
-    * [x] Support for building closures and translating functions and instructions that create/load/store environment.
+    * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR ([commit](https://github.com/Zilliqa/scilla-backend/commit/ff60b36a20b7d2c93a19ffbf867faf969bb8ecf4))
+    * [x] Translate literals and `Constr` expressions to LLVM-IR ([commit](https://github.com/Zilliqa/scilla-backend/commit/d31188820b1aad04c22df561c2ba7832d99de237))
+    * [x] Support for building closures and translating functions and instructions that create/load/store environment ([commit](https://github.com/Zilliqa/scilla-backend/commit/23ac36b4a6b6c0bdc8a9c403b36c74d9ec11430f)).
     * [x] Translation of function application ([commit](https://github.com/Zilliqa/scilla-backend/commit/61ee2d97e38bc1b641bb1b84f260f2b2f55874))
     * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
     * [ ] Message and event literals
