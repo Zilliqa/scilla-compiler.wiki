@@ -19,9 +19,9 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
     * [ ] Message and event literals
     * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
-    * [x] Translate Builtins. Initially only one or two builtins for demonstration.
+    * [x] Translate Builtins. Initially only one or two builtins for demonstration. ([commit](https://github.com/Zilliqa/scilla-backend/commit/7c198e5c57b555b32821e00ec53e18dcbad72852))
     * [ ] Full contract translation
-      - [x] Library values
+      - [x] Library values ([commit](https://github.com/Zilliqa/scilla-backend/commit/fa54bcdc8f9846331baf76ed9bcaab61a93919e4))
       - [ ] Procedures and transitions
       - [ ] Transition wrappers so that scilla-vm can pass all arguments in a memory buffer.
 
@@ -46,5 +46,5 @@ This library written in C++, provides utilities for operations that need not be 
 - [ ] A parser for Scilla types printed as text (required for deserializing Scilla JSON values).
 - [ ] Deserialize JSON values to into in-memory Scilla values.
 - [ ] Communication with the blockchain
-- [ ] Safe arithmetic builtins
+- [x] Safe arithmetic builtins (([commit1](https://github.com/Zilliqa/scilla-vm/commit/fb833b25e8e09a00479946088d7650047ad2189d), [commit2](https://github.com/Zilliqa/scilla-vm/commit/99c4c61e80ccf065dce923d314d6787015352977))). See pending PRs https://github.com/Zilliqa/scilla-vm/issues/2 and https://github.com/Zilliqa/scilla-vm/issues/4
 - [ ] Crypto builtins
