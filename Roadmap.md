@@ -43,8 +43,8 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] Define a representation for Scilla types, to be used to tag values ([file](https://github.com/Zilliqa/scilla-vm/blob/master/libsrtl/scilla_types.h)).
 - [x] Print Scilla values (with attached type info) to enable testing.
 - [ ] Serialize values (with attached type info) to JSON. 
-- [ ] A parser for Scilla types printed as text.
-- [ ] Encode into in-memory Scilla values. Maybe deserialize JSON values to begin with.
+- [ ] A parser for Scilla types printed as text (required for deserializing Scilla JSON values).
+- [ ] Deserialize JSON values to into in-memory Scilla values.
 - [ ] Communication with the blockchain
 - [ ] Safe arithmetic builtins
 - [ ] Crypto builtins
