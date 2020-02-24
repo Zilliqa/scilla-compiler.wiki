@@ -22,7 +22,7 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Translate Builtins. Initially only one or two builtins for demonstration. ([commit](https://github.com/Zilliqa/scilla-backend/commit/7c198e5c57b555b32821e00ec53e18dcbad72852))
     * [ ] Full contract translation
       - [x] Library values ([commit](https://github.com/Zilliqa/scilla-backend/commit/fa54bcdc8f9846331baf76ed9bcaab61a93919e4))
-      - [ ] Procedures and transitions
+      - [ ] LLVM functions for procedures and transitions [commit](https://github.com/Zilliqa/scilla-backend/commit/ac593ac5795eac6d270488651c83bd4857f03b69)
       - [ ] Transition wrappers so that scilla-vm can pass all arguments in a memory buffer.
 
 ### The virtual machine
