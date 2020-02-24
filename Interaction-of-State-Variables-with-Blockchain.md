@@ -276,6 +276,8 @@ bool fetchExternalStateValue(const std::string &addr, const BVec &query, BVec &v
 
 To be able support this, the blockchain must store, similar to how it stores "map depth", the type string of fields, and also the version of every deployed contract (in order to avoid fetching the init JSON of the contract and looking that up for version).
 
+A special not on `ignoreval` field of the query. This may be set for non-map queries too, and in that case, the server need not return any value, but just return the type field.
+
 ### Contract and field metadata in the database
 
 Considering that for every contract we now need to store not only the map-depth of fields, but also their types, and possibly other metadata (such as annotations for sharding), we accompany each field with a `_metadata` entry. i.e., instead of a `contr_addr + "." + "_fields_map_depth"` table as described earlier, we can have a more generic `contr_addr + "." + "_metadata"` table, which in addition to `fields_map_depth` will contain other entries such as `type`, `sharding_annotation` and `contract_version`.
