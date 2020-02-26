@@ -18,9 +18,14 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Translation of function application ([commit](https://github.com/Zilliqa/scilla-backend/commit/61ee2d97e38bc1b641bb1b84f260f2b2f55874))
     * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
     * [ ] Message and event literals
+    * [ ] Translation of more statements
+      * [ ] field load / store
+      * [ ] map fetch / update
+      * [ ] procedure calls
+      * [ ] others
     * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
     * [x] Translate Builtins. Initially only one or two builtins for demonstration. ([commit](https://github.com/Zilliqa/scilla-backend/commit/7c198e5c57b555b32821e00ec53e18dcbad72852))
-    * [ ] Full contract translation
+    * [x] Full contract translation
       - [x] Library values ([commit](https://github.com/Zilliqa/scilla-backend/commit/fa54bcdc8f9846331baf76ed9bcaab61a93919e4))
       - [x] LLVM functions for procedures and transitions ([commit](https://github.com/Zilliqa/scilla-backend/commit/ac593ac5795eac6d270488651c83bd4857f03b69))
       - [x] Transition wrappers so that scilla-vm can pass all arguments in a memory buffer. ([commit](https://github.com/Zilliqa/scilla-backend/commit/c52ae1935e07282b629daa2c4bd381c159a91e36))
