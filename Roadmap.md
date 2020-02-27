@@ -21,7 +21,7 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [ ] Translation of more statements
       * [ ] field load / store
       * [ ] map fetch / update
-      * [ ] procedure calls
+      * [x] procedure calls ([commit](https://github.com/Zilliqa/scilla-backend/commit/9c77bb2f24a805136b5d35e6a2e36cd69e087730))
       * [ ] others
     * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
     * [x] Translate Builtins. Initially only one or two builtins for demonstration. ([commit](https://github.com/Zilliqa/scilla-backend/commit/7c198e5c57b555b32821e00ec53e18dcbad72852))
