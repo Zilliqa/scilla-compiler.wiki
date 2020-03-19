@@ -19,8 +19,8 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
     * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
     * [ ] Message and event literals
     * [ ] Translation of more statements
-      * [ ] field load / store
-      * [ ] map fetch / update
+      * [x] field / map load (fetch) ([commit](https://github.com/Zilliqa/scilla-backend/commit/2df253f3bcfdb0d69010f468997d1c54bd177311))
+      * [x] field / map store (update) ([commit](https://github.com/Zilliqa/scilla-backend/commit/f40705c5e8f3ddde0012f01c6cf94a1e3581be07))
       * [x] procedure calls ([commit](https://github.com/Zilliqa/scilla-backend/commit/9c77bb2f24a805136b5d35e6a2e36cd69e087730))
       * [ ] others
     * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
@@ -48,7 +48,7 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] Define a representation for Scilla types, to be used to tag values ([file](https://github.com/Zilliqa/scilla-vm/blob/master/libsrtl/scilla_types.h)).
 - [x] Print Scilla values (with attached type info) to enable testing ([commit](https://github.com/Zilliqa/scilla-vm/commit/43851c13824f72d102ace265ef3421c0e7cec61f)).
 - [ ] Serialize values (with attached type info) to JSON. 
-- [ ] A parser for Scilla types printed as text (required for deserializing Scilla JSON values).
+- [x] A parser for Scilla types printed as text (required for deserializing Scilla JSON values). ([PR](https://github.com/Zilliqa/scilla-vm/pull/5)).
 - [ ] Deserialize JSON values to into in-memory Scilla values.
 - [ ] Communication with the blockchain
 - [x] Safe arithmetic builtins (([commit1](https://github.com/Zilliqa/scilla-vm/commit/fb833b25e8e09a00479946088d7650047ad2189d), [commit2](https://github.com/Zilliqa/scilla-vm/commit/99c4c61e80ccf065dce923d314d6787015352977))). See pending PRs https://github.com/Zilliqa/scilla-vm/issues/2 and https://github.com/Zilliqa/scilla-vm/issues/4
