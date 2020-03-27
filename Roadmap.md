@@ -50,6 +50,6 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] A parser for Scilla types printed as text (required for deserializing Scilla JSON values) ([PR](https://github.com/Zilliqa/scilla-vm/pull/5)).
 - [x] Serialize values (with attached type info) to JSON ([commit](https://github.com/Zilliqa/scilla-vm/commit/707c77568c82ba39f124185e33e8bf75076bb856)).
 - [x] Deserialize JSON values to into in-memory Scilla values ([commit](https://github.com/Zilliqa/scilla-vm/commit/c2d78fb138eda0543ae71d9ec43c1fbbf698109f)).
-- [ ] State interaction (fetch / update)
+- [ ] State interaction with blockchain (fetch / update)
 - [x] Safe arithmetic builtins (([commit1](https://github.com/Zilliqa/scilla-vm/commit/fb833b25e8e09a00479946088d7650047ad2189d), [commit2](https://github.com/Zilliqa/scilla-vm/commit/99c4c61e80ccf065dce923d314d6787015352977))). See pending Issues https://github.com/Zilliqa/scilla-vm/issues/2 and https://github.com/Zilliqa/scilla-vm/issues/4
 - [ ] Crypto builtins
