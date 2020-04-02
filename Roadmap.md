@@ -36,11 +36,11 @@ The virtual machine, written in C++ as a library linked to the main blockchain, 
 - [x] Setup LLVM MC-JIT (or ORC-JIT) skeleton code ([commit](https://github.com/Zilliqa/scilla-vm/commit/d37501804e5a07442316dc67c17cde291bf869c8))
 - [x] End-to-end execution:
     * [x] for expressions ([commit](https://github.com/Zilliqa/scilla-vm/commit/43851c13824f72d102ace265ef3421c0e7cec61f))
-    * [ ] for full contracts
+    * [x] for full contracts ([commit](https://github.com/Zilliqa/scilla-vm/commit/8fe944a5856e0bae2be458397c1dac7d09d3467d))
 - [x] A unit test framework:
     * [x] to execute an expression, print the result and compare ([commit](https://github.com/Zilliqa/scilla-vm/commit/33ede75b5dc7c48871a3f77fec7019d26b4526fd)).
-    * [ ] to execute full contracts and compare output.
-- [ ] Setup caching of compiled code
+    * [x] to execute full contracts and compare output ([commit](https://github.com/Zilliqa/scilla-vm/commit/fde5d3e58f46f6c51a6a25c568f51d9f8013c0a4)).
+- [x] Setup caching of compiled code ([commit](https://github.com/Zilliqa/scilla-vm/commit/fcbcbd92a9a6f6fae938609ac7e3cf787478b911))
 
 ### The Scilla runtime library
 This library written in C++, provides utilities for operations that need not be part of the generated code, but can instead be just called.
@@ -50,6 +50,6 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] A parser for Scilla types printed as text (required for deserializing Scilla JSON values) ([PR](https://github.com/Zilliqa/scilla-vm/pull/5)).
 - [x] Serialize values (with attached type info) to JSON ([commit](https://github.com/Zilliqa/scilla-vm/commit/707c77568c82ba39f124185e33e8bf75076bb856)).
 - [x] Deserialize JSON values to into in-memory Scilla values ([commit](https://github.com/Zilliqa/scilla-vm/commit/c2d78fb138eda0543ae71d9ec43c1fbbf698109f)).
-- [ ] State interaction with blockchain (fetch / update)
+- [x] State interaction with blockchain (fetch / update) ([commit](https://github.com/Zilliqa/scilla-vm/commit/da85e1a744913e1468f8a0ec6e5cd2b11a27e8e3))
 - [x] Safe arithmetic builtins (([commit1](https://github.com/Zilliqa/scilla-vm/commit/fb833b25e8e09a00479946088d7650047ad2189d), [commit2](https://github.com/Zilliqa/scilla-vm/commit/99c4c61e80ccf065dce923d314d6787015352977))). See pending Issues https://github.com/Zilliqa/scilla-vm/issues/2 and https://github.com/Zilliqa/scilla-vm/issues/4
 - [ ] Crypto builtins
