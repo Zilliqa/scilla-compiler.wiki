@@ -11,18 +11,16 @@ The compiler written in OCaml will translate Scilla to LLVM-IR
 - [x] Define AST with non-currying semantics and translate to it. ([PR](https://github.com/Zilliqa/scilla-backend/pull/25))
 - [x] Closure conversion - Eliminate closures and separate them into top-level functions with an environment. ([Issue](https://github.com/Zilliqa/scilla-backend/issues/3), [PR](https://github.com/Zilliqa/scilla-backend/pull/5))
 - [x] Setup LLVM OCaml interface - Link to LLVM from OCaml and make sure we can use it to generate LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/2), [PR](https://github.com/Zilliqa/scilla-backend/pull/8))
-- [ ] Translate AST to LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/9))
+- [x] Translate AST to LLVM-IR ([Issue](https://github.com/Zilliqa/scilla-backend/issues/9))
     * [x] Design memory layout for Scilla literals (values) and translate them to LLVM-IR ([commit](https://github.com/Zilliqa/scilla-backend/commit/ff60b36a20b7d2c93a19ffbf867faf969bb8ecf4))
     * [x] Translate literals and `Constr` expressions to LLVM-IR ([commit](https://github.com/Zilliqa/scilla-backend/commit/d31188820b1aad04c22df561c2ba7832d99de237))
     * [x] Support for building closures and translating functions and instructions that create/load/store environment ([commit](https://github.com/Zilliqa/scilla-backend/commit/23ac36b4a6b6c0bdc8a9c403b36c74d9ec11430f)).
     * [x] Translation of function application ([commit](https://github.com/Zilliqa/scilla-backend/commit/61ee2d97e38bc1b641bb1b84f260f2b2f55874))
     * [x] Translation of match statements ([commit](https://github.com/Zilliqa/scilla-backend/commit/86ad5fc8112d1dd3f53e151b593a0d02a03b955d))
-    * [ ] Message and event literals
-    * [ ] Translation of more statements
+    * [x] Translation of more statements
       * [x] field / map load (fetch) ([commit](https://github.com/Zilliqa/scilla-backend/commit/2df253f3bcfdb0d69010f468997d1c54bd177311))
       * [x] field / map store (update) ([commit](https://github.com/Zilliqa/scilla-backend/commit/f40705c5e8f3ddde0012f01c6cf94a1e3581be07))
       * [x] procedure calls ([commit](https://github.com/Zilliqa/scilla-backend/commit/9c77bb2f24a805136b5d35e6a2e36cd69e087730))
-      * [ ] others
     * [x] Describe Scilla types (using structs defined in SRTL) in the generated LLVM-IR ([commit1](https://github.com/Zilliqa/scilla-backend/commit/3587e2de9a3a7cb1162d814ceae7e644d9e8d35b), [commit2](https://github.com/Zilliqa/scilla-backend/commit/7022f7875a517e82a24a632ad845c1e665499405))
     * [x] Translate Builtins. Initially only one or two builtins for demonstration. ([commit](https://github.com/Zilliqa/scilla-backend/commit/7c198e5c57b555b32821e00ec53e18dcbad72852))
     * [x] Full contract translation
@@ -52,4 +50,4 @@ This library written in C++, provides utilities for operations that need not be 
 - [x] Deserialize JSON values to into in-memory Scilla values ([commit](https://github.com/Zilliqa/scilla-vm/commit/c2d78fb138eda0543ae71d9ec43c1fbbf698109f)).
 - [x] State interaction with blockchain (fetch / update) ([commit](https://github.com/Zilliqa/scilla-vm/commit/da85e1a744913e1468f8a0ec6e5cd2b11a27e8e3))
 - [x] Safe arithmetic builtins (([commit1](https://github.com/Zilliqa/scilla-vm/commit/fb833b25e8e09a00479946088d7650047ad2189d), [commit2](https://github.com/Zilliqa/scilla-vm/commit/99c4c61e80ccf065dce923d314d6787015352977))). See pending Issues https://github.com/Zilliqa/scilla-vm/issues/2 and https://github.com/Zilliqa/scilla-vm/issues/4
-- [ ] Crypto builtins
+
