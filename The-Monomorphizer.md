@@ -134,6 +134,7 @@ variables).
         sensitive.
 
 ## Monomorphization (Specialization of TFun expressions)
+TBD
 
 ## References:
 1. Principles of Program Analysis by Flemming Nielson, Hanne R. Nielson, Chris Hankin.
