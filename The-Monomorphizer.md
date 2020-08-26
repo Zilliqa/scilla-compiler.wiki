@@ -25,8 +25,8 @@ expressions that `foo` may resolve to at runtime.
 precision of the analysis.
 
 (2) is carried out using the same constraints as done for control-flow
-analysis (3) is performed without context sensitivity. (1) is context
-sensitive.
+analysis. (2) and (3) is performed without context sensitivity.
+(1) is context sensitive.
 
 ### Analysis data element `tfa_el`
 ```OCaml
