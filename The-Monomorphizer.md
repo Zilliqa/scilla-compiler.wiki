@@ -133,6 +133,85 @@ variables).
         This is helpful because `reaching_tfuns` is not context
         sensitive.
 
+### Non-termination Issue
+Consider the following church encoded natural numbers and an exponentiation function for it written in Scilla.
+
+```OCaml
+(* Church-encoded natural numbers *)
+(* zero *)
+let c0 = tfun 'X => fun (s : 'X -> 'X) => fun (z : 'X) => z
+in
+(* one *)
+let c1 = tfun 'X => fun (s : 'X -> 'X) => fun (z : 'X) => s z
+in
+(* two *)
+let c2 = tfun 'X => fun (s : 'X -> 'X) => fun (z : 'X) => let sz = s z in s sz
+in
+(* exponentiation *)
+let cexp : (forall 'X. ('X -> 'X) -> 'X -> 'X) -> (forall 'X. ('X -> 'X) -> 'X -> 'X) -> (forall 'X. ('X -> 'X) -> 'X -> 'X) =
+  fun (m : forall 'X. ('X -> 'X) -> 'X -> 'X) =>
+  fun (n : forall 'X. ('X -> 'X) -> 'X -> 'X) =>
+  tfun 'X =>
+  let ni = @n ('X -> 'X) in
+  let mi = @m 'X in
+  ni mi
+in
+(* Convert Church-encoded nats to Uint32 *)
+let church_nat_to_uint32 : (forall 'X. ('X -> 'X) -> 'X -> 'X) -> Uint32 =
+  fun (c : forall 'X. ('X -> 'X) -> 'X -> 'X) =>
+    let zero = Uint32 0 in
+    let one = Uint32 1 in
+    let add1 = fun (x : Uint32) => builtin add one x in
+    let c32 = @c Uint32 in
+    c32 add1 zero
+
+```
+
+When used as below results in the type-flow analysis going into an infinite loop.
+
+```OCaml
+let c4 = cexp c2 c2 in
+let c256 = cexp c4 c4 in
+church_nat_to_uint32 c256
+```
+This is because, in the type application `@n ('X -> 'X)` in `cexp`, on of the possible `tfun`s that reach `n` is the `tfun 'X` that is right above in the previous line (in `cexp` itself). This results in an infinite expansion of `Uint32 -> Uint32`, `(Uint32->Uint32) -> (Uint32->Uint32)` and so on being propagated into the formal argument `'X`.
+
+**Infinite types**
+The type-flow analysis aside, more investigation lead to the realization that we can actually have types growing in Scilla, not obvious in statically.
+
+```
+let c1 = cexp c1 c1 in
+let c1 = cexp c1 c1 in
+let c1 = cexp c1 c1 in
+let c1 = cexp c1 c1 in
+let res = c1 in
+church_nat_to_uint32 res
+```
+
+Here, types grow exponentially at run-time.That’s because when you reduce exponent it does not reduce fully, but creates a lot of deferred function applications which actually causes the blowup, despite the value being very small (all the intermediate results and the final one correspond to 1).
+
+While here, with a more sophisticated analysis, we may be able to statically determine the possible runtime types (for monomorphization), a similar setup inside a loop makes it impossible to do so.
+
+```OCaml
+let four = Uint32 4 in
+let n = builtin to_nat four in
+let folder = @nat_fold (forall 'X. ('X -> 'X) -> 'X -> 'X) in
+let accf =
+  fun (c : forall 'X. ('X -> 'X) -> 'X -> 'X) =>
+  fun (i : Nat) =>
+    cexp c c
+in
+let res = folder accf c2 n in
+church_nat_to_uint32 res
+
+```
+
+This means that we cannot always monomorphize Scilla programs and need to define a subset that can indeed be monomorphized. While a fallback is of course to disallow non-prenex polymorphism, we could likely do better.
+
+Current proposals:
+  1. For every type application, the type arguments must satisfy the following condition: The type argument must either be a closed type, or a unit function of a type variable. i.e., while `@foo 'A` is allowed, `foo ('A -> 'A)` or any other function of `'A` wouldn't be allowed.
+  2. A relaxed version of (1) where the restriction on the arguments to the type application is relaxed if there is no higher-kinded type involved. In our example above, `n` contributes to the type of `cexp` being non-prenex, and hence wouldn't qualify. Note that this relaxation is yet to be defined formally / isn't well defined.
+
 ## Monomorphization (Specialization of TFun expressions)
 TBD
 
