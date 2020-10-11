@@ -177,7 +177,7 @@ church_nat_to_uint32 c256
 This is because, in the type application `@n ('X -> 'X)` in `cexp`, on of the possible `tfun`s that reach `n` is the `tfun 'X` that is right above in the previous line (in `cexp` itself). This results in an infinite expansion of `Uint32 -> Uint32`, `(Uint32->Uint32) -> (Uint32->Uint32)` and so on being propagated into the formal argument `'X`.
 
 **Infinite types**
-The type-flow analysis aside, more investigation lead to the realization that we can actually have types growing in Scilla, not obvious in statically.
+The type-flow analysis aside, more investigation lead to the realization that we can actually have types growing in Scilla, not obvious statically.
 
 ```
 let c1 = cexp c1 c1 in
