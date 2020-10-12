@@ -211,6 +211,7 @@ This means that we cannot always monomorphize Scilla programs and need to define
 Current proposals:
   1. For every type application, the type arguments must satisfy the following condition: The type argument must either be a closed type, or a unit function of a type variable. i.e., while `@foo 'A` is allowed, `foo ('A -> 'A)` or any other function of `'A` wouldn't be allowed.
   2. A relaxed version of (1) where the restriction on the arguments to the type application is relaxed if there is no higher-kinded type involved. In our example above, `n` contributes to the type of `cexp` being non-prenex, and hence wouldn't qualify. Note that this relaxation is yet to be defined formally / isn't well defined.
+  3. [Represent infinitely expanding types (like the one above) at runtime] via some sort of stat transitions systems. Totally unpractical, though.
 
 ## Monomorphization (Specialization of TFun expressions)
 TBD
