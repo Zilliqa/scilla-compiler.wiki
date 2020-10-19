@@ -216,6 +216,7 @@ Current proposals:
   3. [Represent infinitely expanding types (like the one above) at runtime] via some sort of stat transitions systems. Totally unpractical, though.
 
 Current fix:
+
   Flow of types is now analyzed by tagging types with `TApp`s through which that type has flowed through. This means `reaching_ctyps : TypSet.t Context.Map.t;` is now `Int.Set.t TypMap.t Context.Map.t`. When analyzing at a `TApp`, if a type flowing in already has that `TApp`'s index tagged, then there's a cycle. If that `TApp` isn't a simple type variable occurrence, i.e., just `'A`, then there's a possibility of growth of types. We reject the program. See https://github.com/Zilliqa/scilla-compiler/pull/56.
 
 ## Monomorphization (Specialization of TFun expressions)
