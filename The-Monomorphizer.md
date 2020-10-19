@@ -218,6 +218,13 @@ Current proposals:
 ## Monomorphization (Specialization of TFun expressions)
 TBD
 
+## Current Remarks
+
+* Mixing impredicativity under folds makes us as powerful as polymorphic recursion. This is bad news for the type-flow analysis.
+* If we forbid impredicativity under folds, this removes a part of the problem that has to do with polymorphic recursion. It doesn't solve the entire problem, as  we still have `int32_to_nat`, which means even for recursion-free programs we can't predict the static set of types in the presence of something like Church numerals with exponentiation.
+* I am still hopeful that those types can be compiled to some runtime function-producing structure due to their regularity. And this something can be extracted from the analysis. But this is another story...
+* So far, Vaivas' solution that combines non-expansiveness and cycles in the analysis seems like the best practical one. That said, it's still not fully formal.  
+
 ## References:
 1. Principles of Program Analysis by Flemming Nielson, Hanne R. Nielson, Chris Hankin.
 2. An Efficient Type- and Control-Flow Analysis for System F - Adsit and Fluet.
