@@ -292,7 +292,7 @@ bool fetchBlockchainInfo(const std::string &query_name, const std::string &query
 At present, the following queries are to be supported, with the interface allowing for more to be added later without conflicts.
 | query_name | query_args | result |
 | ---------- | ---------- | ------ |
-| cur_block_no | "" | Decimal string of current block number |
+| cur_block_no | "" (empty string) | Decimal string of current block number |
 | is_contr_addr | Hexadecimal string representing an address | "0" / "1", representing `false` or `true` |
 
 ### Registration of callbacks
