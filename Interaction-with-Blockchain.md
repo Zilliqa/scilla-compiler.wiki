@@ -263,7 +263,7 @@ While the basic operations of these functions are straight-forward, it is to be 
 
 Note: The inter-process-communication b/w Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
-These functions fail on a malformed query (for example if number of indices is higher than max depth of a field). In particular, field not found is not an error, and only `found` is set to false.
+These functions fail on a malformed query (for example if number of indices is higher than max depth of a field) or some internal error in fetching from the backend database. In particular, field not found is not an error, and only `found` is set to false.
 
 ### Fetching states of other contracts
 
