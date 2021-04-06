@@ -263,6 +263,8 @@ While the basic operations of these functions are straight-forward, it is to be 
 
 Note: The inter-process-communication b/w Scilla interpreter and BC implements the same (de)serialization, but with the above two APIs being provided in OCaml (because the interpreter is in OCaml) instead of C++.
 
+These functions fail on a malformed query (for example if number of indices is higher than max depth of a field). In particular, field not found is not an error, and only `found` is set to false.
+
 ### Fetching states of other contracts
 
 Scilla contracts allow read only accesses to fields of other contracts. To support this, the blockchain must additionally provide the below service:
@@ -271,10 +273,7 @@ Scilla contracts allow read only accesses to fields of other contracts. To suppo
 bool fetchExternalStateValue(const std::string &addr, const BVec &query, BVec &value, bool &found, BVec &type);
 ```
 
- The semantics of this function is expected to be identical to that of `fetchStateValue`, except that it takes an additional input `addr` conveying the address (as a hexademical string) the contract whose field needs to be fetched. There is also an additional output `type` which, upon success must be filled by the blockchain to contain the type string of the field. The definition of success is similar to that of `fetchStateValue`, and a fail happens when
-  - The contract at `addr` doesn't contain the requested field.
-  - The version of the external contract is not the same as the contract being executed.
-  - For any reason that `fetchStateValue` itself can fail.
+ The semantics of this function is expected to be identical to that of `fetchStateValue`, except that it takes an additional input `addr` conveying the address (as a hexademical string) the contract whose field needs to be fetched. There is also an additional output `type` which, upon success must be filled by the blockchain to contain the type string of the field. The definition of success and failure is similar to that of `fetchStateValue`. In particular address or a field not found is not an error, but `found` is set to false.
 
 To be able support this, the blockchain must store, similar to how it stores "map depth", the type string of fields, and also the version of every deployed contract (in order to avoid fetching the init JSON of the contract and looking that up for version).
 
