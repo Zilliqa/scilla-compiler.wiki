@@ -1,0 +1,43 @@
+## Debugging Scilla
+This article should ideally have been "Debugging Scilla", but we don't have
+all the features implemented yet for a full fledged debugger. In this article, we
+write about tracing (i.e., stepping through line by line) the execution of a Scilla
+transition.
+
+## The Scilla Compiler and VM
+Sometime back, we [wrote](https://blog.zilliqa.com/a-compiled-backend-for-scilla-38e9a34630e0)
+about a compiled execution framework for Scilla, which involves compiling
+Scilla down to LLVM-IR and executing the LLVM-IR by JIT compiling it to machine
+code in an LLVM based Virtual Machine (VM). The technically curious reader may
+also refer to our LLVM developer meeting 2020 [poster](https://d1keuthy5s86c8.cloudfront.net/static/ems/upload/files/scilla_poster.pdf) and [submission write-up](https://arxiv.org/pdf/2008.05555.pdf). This framework is mostly feature complete,
+and we're working on bringing it to production at the earliest.
+
+An advantage that this framework provides (in addition to its main goal of lower
+latency execution) is the full power of the LLVM compiler infrastructure, which in
+our case, and for the purposes of this article, is developing a debugging tool for
+Scilla. 
+
+As the first step in adding debug information (`debuginfo`) support for our
+compiler, we [contributed](https://github.com/llvm/llvm-project/commit/506df1bbfd16233134a6ddea96ed2d49077840fd)
+`debuginfo` support for LLVM's OCaml interface. This enabled us to annotate
+the LLVM-IR we generate for our Scilla contracts with source location information.
+
+## Demo Video
+The video below shows a [simple contract](https://github.com/Zilliqa/scilla-compiler/blob/6344d34f6a3e94dcb5901de4761690e0b3eb746a/tests/codegen/contr/simple-map.scilla)
+that makes a Scilla map access, and the execution of its transition `IncrementNOpt`
+line-by-line.
+
+A GDB script is setup (for convenience) that sets a breakpoint in `IncrementNOpt`
+and the debugging session is started. Once the breakpoint is hit, a line-by-line
+trace is performed. The executable file in this session is a user-friendly frontend
+for the VM that takes in a contract and its input (message and state JSONs) on the
+command line and produces an output JSON, just like the command line Scilla interpreter.
+The GDB session is in-fact a debugging session of this executable, that, during
+the run, enters into the JIT compiled native code of the Scilla contract / transition.
+
+## What Next?
+After source location (line number) information, the next most useful aid that a
+debugger can provide is the runtime values of variables. Annotating the generated
+code with this information is more involved compared to the line number information
+that we have now implemented. The plan is for us to have this feature too in time
+for the production release of Scilla compiler and VM.
