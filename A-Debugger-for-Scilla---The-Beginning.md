@@ -12,7 +12,9 @@ Scilla was designed to prevent entire classes of bugs such as memory leaks, memo
 
 <p align="center"> <img width=100 height=100 src="https://cdn4.iconfinder.com/data/icons/security-safety/128/15-512.png"> </p>
 
-Debuggers, in contrast to what the name indicates, do not fix bugs. They are tools that a programmer uses to find the cause of bugs. Typically, debuggers enable executing a program (along with its inputs) step-by-step and viewing the values of program variables during this controlled execution.
+Debuggers, in contrast to what the name indicates, do not fix bugs. They are tools that programmers use to find the cause of bugs. Typically, debuggers enable executing a program (along with its inputs) step-by-step and viewing the values of program variables during this controlled execution.
+
+The process for debugging Scilla programs, today, is not straight-forward. To find the code path that a particular execution follows, programmers must insert `event` statements (as a substitute for [printf debugging](https://www.cs.colostate.edu/~fsieker/misc/debug/DEBUG.html)). It is cumbersome most times to add extra code just for debugging and ensuring to delete them later. A debugger for Scilla can make life easier.
 
 ## The Scilla Compiler and VM
 Sometime back, we [wrote](https://blog.zilliqa.com/a-compiled-backend-for-scilla-38e9a34630e0)
