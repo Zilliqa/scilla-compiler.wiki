@@ -16,6 +16,8 @@ Debuggers, in contrast to what the name indicates, do not fix bugs. They are too
 
 The process for debugging Scilla programs, today, is not straight-forward. To find the code path that a particular execution follows, programmers must insert `event` statements (as a substitute for [printf debugging](https://www.cs.colostate.edu/~fsieker/misc/debug/DEBUG.html)). It is cumbersome most times to add extra code just for debugging and ensuring to delete them later. A debugger for Scilla can make life easier.
 
+Instead of writing a debugger from scratch, we've decided to piggy-back on our ongoing Scilla Compiler(+VM) project and develop debugging tools in that framework.
+
 ## The Scilla Compiler and VM
 Sometime back, we [wrote](https://blog.zilliqa.com/a-compiled-backend-for-scilla-38e9a34630e0)
 about a compiled execution framework for Scilla, which involves compiling
