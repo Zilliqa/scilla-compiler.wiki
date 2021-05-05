@@ -1,8 +1,9 @@
-## Debugging Scilla
-This article should ideally have been "Debugging Scilla", but we don't have
-all the features implemented yet for a full fledged debugger. In this article, we
-write about tracing (i.e., stepping through line by line) the execution of a Scilla
-transition.
+## Bugs
+![](https://www.azquotes.com/picture-quotes/quote-if-debugging-is-the-process-of-removing-software-bugs-then-programming-must-be-the-process-edsger-dijkstra-56-19-97.jpg)
+
+Writing good computer programs is hard. Debugging them is, more often than not, harder. While bugs are inherent to software programming, certain classes of programming languages avoid many types of bugs by making such bugs impossible to exist. So while you can have memory leaks in a C program, Java's garbage collector makes sure that you don't have to manage memory, thus avoiding this whole class of bugs.
+
+Scilla was designed to prevent entire classes of bugs such as memory leaks, memory access violations, and with a guarantee of termination (i.e., any Scilla code execution **always** terminates). This does not however mean that Scilla code cannot have bugs at all. Functional bugs (i.e., bugs in the business logic coded, for example) cannot be avoided. While we also have on-going efforts on tools for formal-verification of Scilla programs, a tool to aid debugging of Scilla programs is still a necessity.
 
 ## The Scilla Compiler and VM
 Sometime back, we [wrote](https://blog.zilliqa.com/a-compiled-backend-for-scilla-38e9a34630e0)
