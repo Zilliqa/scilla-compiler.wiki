@@ -50,8 +50,58 @@ The GDB session is in-fact a debugging session of this executable, that, during
 the run, enters into the JIT compiled native code of the Scilla contract / transition.
 
 ## What Next?
-After source location (line number) information, the next most useful aid that a
-debugger can provide is the runtime values of variables. Annotating the generated
-code with this information is more involved compared to the line number information
-that we have now implemented. The plan is for us to have this feature too in time
-for the production release of Scilla compiler and VM.
+
+Our implementation of debugging support today covers only line number information which
+enables step-by-step execution of Scilla code. There is no support yet for printing
+runtime values of Scilla variables. This is relatively a more complex task, but we do
+plan to have it for the production release of Scilla compiler and VM.
+
+On a broader note, our Scilla development toolkit currently provides a static type
+checker (labeled as "Scilla Checker" in the chart below), and an interpreter. The
+following items are planned for future releases:
+  - A higher level language: Scilla is an intermediate level language. This means
+    that it is designed to be easily used as input for optimizers, static checkers
+    and verification tools. This can sometimes result in Scilla programs being
+    verbose and hard to write manually. To address this problem plan to design
+    and implement a higher-level language with an aim of being "easy to write
+    code in". A compiler to translate programs written in this new language to
+    Scilla will be provided.
+  - Scilla compiler and VM: We've already spoken about this with many details
+    and references above.
+  - Verification tools: Our [ongoing project](https://github.com/Zilliqa/scilla-tla)
+    to transpile Scilla to TLA+ is a part of our overall effort in providing
+    formal verification and proof support for Scilla contracts.
+
+
+```
+                │
+                │
+          Higher│
+          Level │Language
+                │
+           ┌────▼─────┐
+           │ Compiler │
+           │          │
+           └────┬─────┘
+                │
+           ┌────▼─────┐
+           │  Scilla  │
+           │  Checker │
+           │          │
+      ┌────┴──────────┴────┐
+      │                    │
+      │                    │
+      │                    │
+┌─────▼──────┐      ┌──────▼─────┐ ┌────────────┐
+│ Scilla     │      │   Scilla   ◄─┤ GDB Based  │
+│Interpreter │      │  Compiler  │ │ Debugger   │
+│            │      │    & VM    ├─►            │
+└────────────┘      └────────────┘ └────────────┘
+
+      ┌────────────────────┐
+      │   Formal           │
+      │   Verification     │
+      │   Tools            │
+      │                    │
+      └────────────────────┘
+```
