@@ -41,6 +41,8 @@ The video below shows a [simple contract](https://github.com/Zilliqa/scilla-comp
 that makes a Scilla map access, and the execution of its transition `IncrementNOpt`
 line-by-line.
 
+https://www.youtube.com/watch?v=N3T5cp9cbvU
+
 A GDB script is setup (for convenience) that sets a breakpoint in `IncrementNOpt`
 and the debugging session is started. Once the breakpoint is hit, a line-by-line
 trace is performed. The executable file in this session is a user-friendly frontend
