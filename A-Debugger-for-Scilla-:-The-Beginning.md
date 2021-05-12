@@ -64,7 +64,7 @@ following items are planned for future releases:
   - A higher level language: Scilla is an intermediate level language. This means
     that it is designed to be easily used as input for optimizers, static checkers
     and verification tools. This can sometimes result in Scilla programs being
-    verbose and hard to write manually. To address this problem plan to design
+    verbose and hard to write manually. To address this problem, we plan to design
     and implement a higher-level language with an aim of being "easy to write
     code in". A compiler to translate programs written in this new language to
     Scilla will be provided.
