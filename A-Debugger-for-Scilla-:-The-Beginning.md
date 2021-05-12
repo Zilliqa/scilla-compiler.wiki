@@ -70,7 +70,7 @@ following items are planned for future releases:
     Scilla will be provided.
   - Scilla compiler and VM: We've already spoken about this with many details
     and references above.
-  - Verification tools: Our [ongoing project](https://github.com/Zilliqa/scilla-tla)
+  - Verification tools: Our [ongoing project](https://youtu.be/SFzU8LUNYbI?t=7262)
     to transpile Scilla to TLA+ is a part of our overall effort in providing
     formal verification and proof support for Scilla contracts.
 
