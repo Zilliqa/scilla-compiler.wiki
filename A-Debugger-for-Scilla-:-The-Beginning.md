@@ -51,6 +51,9 @@ command line and produces an output JSON, just like the command line Scilla inte
 The GDB session is in-fact a debugging session of this executable, that, during
 the run, enters into the JIT compiled native code of the Scilla contract / transition.
 
+We expect that this single step execution support (as the first phase in our debug
+tooling work) will help Scilla programmers make sense of complex control flows.
+
 ## What Next?
 
 Our implementation of debugging support today covers only line number information which
