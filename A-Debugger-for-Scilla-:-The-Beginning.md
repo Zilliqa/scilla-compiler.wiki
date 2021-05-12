@@ -90,17 +90,17 @@ following items are planned for future releases:
            │  Scilla  │
            │  Checker │
            │          │
-      ┌────┴──────────┴────┐
-      │                    │
-      │                    │
-      │                    │
-┌─────▼──────┐      ┌──────▼─────┐ ┌────────────┐
-│ Scilla     │      │   Scilla   ◄─┤ GDB Based  │
-│Interpreter │      │  Compiler  │ │ Debugger   │
-│            │      │    & VM    ├─►            │
-└────────────┘      └────────────┘ └────────────┘
-
-      ┌────────────────────┐
+      ┌────┴─────┬────┴────┐
+      │          │         │
+      │          │         │
+      │          │         │
+┌─────▼──────┐   │  ┌──────▼─────┐ ┌────────────┐
+│ Scilla     │   │  │   Scilla   ◄─┤ GDB Based  │
+│Interpreter │   │  │  Compiler  │ │ Debugger   │
+│            │   │  │    & VM    ├─►            │
+└────────────┘   │  └────────────┘ └────────────┘
+                 │
+      ┌──────────▼─────────┐
       │   Formal           │
       │   Verification     │
       │   Tools            │
