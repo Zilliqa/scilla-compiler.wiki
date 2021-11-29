@@ -295,7 +295,6 @@ At present, the following queries are to be supported, with the interface allowi
 | query_name | query_args | result |
 | ---------- | ---------- | ------ |
 | BLOCKNUMBER | "" (empty string) | Decimal string of current block number |
-| is_contr_addr | Hexadecimal string representing an address | "0" / "1", representing `false` or `true` |
 
 </details>
 
