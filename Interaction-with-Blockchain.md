@@ -284,7 +284,6 @@ A special note on `ignoreval` field of the query. This may be set for non-map qu
 Considering that for every contract we now need to store not only the map-depth of fields, but also their types, and possibly other metadata (such as annotations for sharding), we accompany each field with a `_metadata` entry. i.e., instead of a `contr_addr + "." + "_fields_map_depth"` table as described earlier, we can have a more generic `contr_addr + "." + "_metadata"` table, which in addition to `fields_map_depth` will contain other entries such as `type`, `sharding_annotation` and `contract_version`.
 
 ### Blockchain Queries
-<details><summary>Currently Unimplemented</summary>
 For arbitrary queries about the blockchain state, the blockchain will provide the below service, which returns `false` on failure:
 
 ```cpp
@@ -295,8 +294,7 @@ At present, the following queries are to be supported, with the interface allowi
 | query_name | query_args | result |
 | ---------- | ---------- | ------ |
 | BLOCKNUMBER | "" (empty string) | Decimal string of current block number |
-
-</details>
+| TIMESTAMP   | Decimal string of BLOCKNUMBER | Decimal string of timestamp, treated as Uint256 internally |
 
 ### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
