@@ -294,7 +294,7 @@ At present, the following queries are to be supported, with the interface allowi
 | query_name | query_args | result |
 | ---------- | ---------- | ------ |
 | BLOCKNUMBER | "" (empty string) | Decimal string of current block number |
-| TIMESTAMP   | Decimal string of BLOCKNUMBER | Decimal string of timestamp, treated as Uint256 internally |
+| TIMESTAMP   | Decimal string of BLOCKNUMBER | Decimal string of timestamp, treated as Uint64 internally |
 
 ### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
