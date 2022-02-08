@@ -294,6 +294,7 @@ At present, the following queries are to be supported, with the interface allowi
 | query_name | query_args | result |
 | ---------- | ---------- | ------ |
 | BLOCKNUMBER | "" (empty string) | Decimal string of current block number |
+| CHAINID | "" (empty string) | Decimal string of current chain ID |
 | TIMESTAMP   | Decimal string of BLOCKNUMBER | Decimal string of timestamp, treated as Uint64 internally |
 
 ### Registration of callbacks
