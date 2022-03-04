@@ -296,6 +296,7 @@ At present, the following queries are to be supported, with the interface allowi
 | BLOCKNUMBER | "" (empty string) | Decimal string of current block number |
 | CHAINID | "" (empty string) | Decimal string of current chain ID |
 | TIMESTAMP   | Decimal string of BLOCKNUMBER | Decimal string of timestamp, treated as Uint64 internally |
+| REPLICATE_CONTRACT | A JSON (text) array containing the address (JSON string) and the init JSON (in the same format as user specifies for a new contract) to be used | Address of the newly deployed contract
 
 ### Registration of callbacks
 To enable SRTL to call functions in BC without having build dependence on BC code, it is required that BC register with the following mandatory callback registration APIs. These callback registrations must be done prior to deploying or execution a contract using SVM.
