@@ -4,4 +4,4 @@
 
 - We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0) for commit messages format
 
-- You can use this linter to make sure your commit messages adhere to the guide: <https://github.com/craicoverflow/sailr>
+- You can setup this git hook to make sure your commit messages adhere to the guide: <https://github.com/craicoverflow/sailr>
