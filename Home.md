@@ -5,7 +5,7 @@ You contribution is very welcome. Please read our [[contributing]] guide.
 ## Related repositories
 
 - [Scilla](https://github.com/Zilliqa/scilla) -- we use Scilla as an OCaml library to implement the compiler
-- [ScillaRTL](https://github.com/Zilliqa/scilla-rtl) -- the Scilla runtime library
+- [ScillaRTL](https://github.com/Zilliqa/scilla-rtl) -- the Scilla runtime library to execute compiled code
 
 ## Documentation: papers, posters, blog posts
 
