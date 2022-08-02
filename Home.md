@@ -1,4 +1,6 @@
-Welcome to the scilla-backend wiki!
+# Scilla Compiler wiki
+
+You contribution is very welcome. Please read our [[contributing]] guide.
 
 ## Documentation: papers, posters, blog posts
 
